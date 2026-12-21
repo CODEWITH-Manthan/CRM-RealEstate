@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-surface: #f2f0ef;
+  --color-on-surface: #44475b;
+  --color-surface-sidebar: #44475b;
+  --color-surface-card: #ffffff;
+  --color-surface-elevated: #f8f7f6;
+  --color-on-surface-muted: #5e6278;
+  --color-outline: #e2e1e4;
+  --color-outline-strong: #b9bac0;
+  --color-primary-container: #e3e5ff;
+  --color-on-primary-container: #3242c4;
+  --color-success-container: #cdf5e8;
+  --color-on-success-container: #037a5c;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #92400e;
+  --color-danger-container: #fee2e2;
+  --color-on-danger-container: #991b1b;
+}
+
+html.dark {
+  --color-surface: #101114;
+  --color-on-surface: #f5f5f5;
+  --color-surface-sidebar: #15161a;
+  --color-surface-card: #1b1d22;
+  --color-surface-elevated: #22252b;
+  --color-on-surface-muted: #9297a2;
+  --color-outline: #2a2d35;
+  --color-outline-strong: #383c47;
+  --color-primary-container: #23284a;
+  --color-on-primary-container: #e3e5ff;
+  --color-success-container: #0d2d24;
+  --color-on-success-container: #00d09c;
+  --color-warning-container: #3b2a0a;
+  --color-on-warning-container: #fbbf24;
+  --color-danger-container: #3f1515;
+  --color-on-danger-container: #f87171;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.08), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(0, 208, 156, 0.08), transparent 44%);
+  min-height: 100vh;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.14), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(4, 180, 136, 0.10), transparent 44%);
+}
+
+@layer components {
+  .bc-card {
+    @apply bg-surface-card border border-outline rounded-md shadow-sm transition-colors duration-150;
+  }
+  .bc-input {
+    @apply rounded bg-surface-elevated border border-outline px-md py-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40;
+  }
+  .bc-btn-primary {
+    @apply inline-flex items-center justify-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-body text-label-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity duration-150;
+  }
+  .bc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-xs px-md py-xs rounded bg-surface-elevated border border-outline text-on-surface font-body text-label-lg hover:border-outline-strong transition-colors duration-150;
+  }
+}

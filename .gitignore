@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+*.tsbuildinfo
+dist/
+build/
+client/dist/
+server/dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+client/.env
+server/.env
+*.pem
+*.key
+
+# Logs & coverage
+logs/
+*.log
+npm-debug.log*
+coverage/
+client/coverage/
+server/coverage/
+
+# Uploaded customer/project files & local DB dumps
+uploads/
+*.dump
+*.bson
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
