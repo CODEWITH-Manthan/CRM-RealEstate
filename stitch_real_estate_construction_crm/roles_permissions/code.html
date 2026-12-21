@@ -1,0 +1,1027 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles &amp; Permissions — BuildCore CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F2F0EF',
+        'on-surface': '#44475B',
+        'surface-sidebar': '#44475B',
+        'on-surface-sidebar': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#44475B',
+        'surface-elevated': '#F8F7F6',
+        'on-surface-elevated': '#44475B',
+        'on-surface-muted': '#5E6278',
+        'outline': '#E2E1E4',
+        'outline-strong': '#B9BAC0',
+        'primary': '#04B488',
+        'on-primary': '#1F2421',
+        'primary-container': '#E3E5FF',
+        'on-primary-container': '#3242C4',
+        'success': '#00D09C',
+        'on-success': '#1F2421',
+        'success-container': '#CDF5E8',
+        'on-success-container': '#037A5C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* BuildCore CRM — Integrated CRM & ERP Colour Palette */
+body {
+  background-color: #F2F0EF;
+  color: #44475B;
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.08), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(0, 208, 156, 0.08), transparent 44%) !important;
+}
+
+/* Top Header Bar stays Pure White (#FFFFFF) */
+header.bg-surface-sidebar\/80,
+header.bg-surface-sidebar\/75 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #E2E1E4 !important;
+}
+
+/* Slate Charcoal (#44475B) Sidebar across all screens */
+aside.bg-surface-sidebar\/80,
+aside.bg-surface-sidebar,
+#app-sidebar {
+  background-color: #44475B !important;
+  border-color: #36394A !important;
+  color: #FFFFFF !important;
+}
+
+aside.bg-surface-sidebar\/80 .border-outline,
+aside.bg-surface-sidebar\/80 .border-b,
+aside.bg-surface-sidebar\/80 .border-t,
+#app-sidebar .border-outline,
+#app-sidebar .border-b,
+#app-sidebar .border-t {
+  border-color: rgba(185, 186, 192, 0.22) !important;
+}
+
+aside.bg-surface-sidebar\/80 .text-on-surface,
+#app-sidebar .text-on-surface {
+  color: #FFFFFF !important;
+}
+
+aside.bg-surface-sidebar\/80 .text-on-surface-muted,
+#app-sidebar .text-on-surface-muted {
+  color: #D2D4DC !important;
+}
+
+aside.bg-surface-sidebar\/80 nav a:hover,
+#app-sidebar nav a:hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+}
+
+aside.bg-surface-sidebar\/80 nav a[aria-current="page"],
+#app-sidebar nav a[aria-current="page"] {
+  background-color: rgba(0, 208, 156, 0.18) !important;
+  color: #FFFFFF !important;
+  border-left: 3px solid #00D09C;
+}
+
+aside.bg-surface-sidebar\/80 nav a[aria-current="page"] .material-symbols-outlined,
+#app-sidebar nav a[aria-current="page"] .material-symbols-outlined {
+  color: #00D09C !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-trigger,
+aside.bg-surface-sidebar\/80 .border-t > div.rounded,
+#app-sidebar #role-preview-trigger,
+#app-sidebar .border-t > div.rounded {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(185, 186, 192, 0.28) !important;
+  box-shadow: none !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-trigger:hover,
+#app-sidebar #role-preview-trigger:hover {
+  border-color: #00D09C !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-menu,
+#app-sidebar #role-preview-menu {
+  background-color: #FFFFFF !important;
+  border-color: #B9BAC0 !important;
+  color: #44475B !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-menu .text-on-surface,
+#app-sidebar #role-preview-menu .text-on-surface {
+  color: #44475B !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-menu .text-on-surface-muted,
+#app-sidebar #role-preview-menu .text-on-surface-muted {
+  color: #5E6278 !important;
+}
+
+aside.bg-surface-sidebar\/80 #role-preview-menu .text-primary,
+#app-sidebar #role-preview-menu .text-primary {
+  color: #3649D6 !important;
+}
+
+/* Pure White Cards & Glassmorphism */
+.rounded-md.bg-surface-card\/85,
+.rounded-md.bg-surface-card\/70,
+.rounded-md.bg-surface-card {
+  background-color: #FFFFFF !important;
+  border-color: rgba(185, 186, 192, 0.7) !important;
+  box-shadow:
+    0 10px 28px -6px rgba(68, 71, 91, 0.08),
+    0 2px 6px -1px rgba(68, 71, 91, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Primary Buttons (#04B488) & Vibrant Mint Hover (#00D09C) */
+button.bg-primary:hover,
+a.bg-primary:hover {
+  background-color: #00D09C !important;
+  color: #1F2421 !important;
+}
+
+/* Royal Blue (#5367F5 / WCAG-safe #3649D6) for Links & Selected Text */
+.text-primary {
+  color: #3649D6 !important;
+}
+
+/* Deep Mint (#037A5C) for accessible success text on light surfaces */
+.text-success {
+  color: #037A5C !important;
+}
+
+/* SVG Chart Polarity in Light Palette */
+svg line[stroke="#2A2D35"] {
+  stroke: #E2E1E4 !important;
+}
+svg line[stroke="#383C47"] {
+  stroke: #B9BAC0 !important;
+}
+svg text[fill="#9297A2"] {
+  fill: #5E6278 !important;
+}
+svg text[fill="#F5F5F5"] {
+  fill: #44475B !important;
+}
+svg rect[fill="#22252B"] {
+  fill: #FFFFFF !important;
+  stroke: #B9BAC0 !important;
+}
+svg circle[stroke="#1B1D22"] {
+  stroke: #FFFFFF !important;
+}
+
+/* Dark Mode Toggle Support */
+html.dark body {
+  background-color: #101114 !important;
+  color: #F5F5F5 !important;
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.14), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(4, 180, 136, 0.10), transparent 44%) !important;
+}
+html.dark header.bg-surface-sidebar\/80,
+html.dark header.bg-surface-sidebar\/75 {
+  background-color: rgba(21, 22, 26, 0.88) !important;
+  border-color: #2A2D35 !important;
+}
+html.dark .bg-surface { background-color: #101114 !important; }
+html.dark .bg-surface-card, html.dark .bg-surface-card\/85, html.dark .bg-surface-card\/70 { background-color: rgba(27, 29, 34, 0.88) !important; }
+html.dark .bg-surface-elevated, html.dark .bg-surface-elevated\/65 { background-color: rgba(34, 37, 43, 0.85) !important; }
+html.dark .border-outline { border-color: #2A2D35 !important; }
+html.dark .border-outline-strong, html.dark .border-outline-strong\/80 { border-color: #383C47 !important; }
+html.dark .text-on-surface, html.dark .text-on-surface-card, html.dark .text-on-surface-elevated { color: #F5F5F5 !important; }
+html.dark .text-on-surface-muted { color: #9297A2 !important; }
+html.dark .bg-primary-container { background-color: #23284A !important; }
+html.dark .text-on-primary-container { color: #E3E5FF !important; }
+html.dark .bg-success-container { background-color: #0D2D24 !important; }
+html.dark .text-on-success-container { color: #00D09C !important; }
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased" style="background-image: radial-gradient(ellipse at 18% 8%, rgba(108, 140, 255, 0.12), transparent 46%), radial-gradient(ellipse at 85% 88%, rgba(39, 201, 151, 0.08), transparent 44%);">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="w-64 shrink-0 min-h-[1024px] bg-surface-sidebar/80 border-r border-outline flex flex-col justify-between transition-all duration-surface-enter backdrop-blur-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-lg flex items-center justify-between border-b border-outline">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-md">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            </div>
+            <div class="sidebar-label">
+              <div class="font-headline text-title-md text-on-surface leading-none">BuildCore</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs">Real Estate ERP</div>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="p-md flex flex-col gap-lg" aria-label="Main Navigation">
+          <div class="nav-group flex flex-col gap-xs" data-group="workspace">
+            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted">Workspace</div>
+            <a href="../dashboard/Dashboard.html" data-module="dashboard" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">space_dashboard</span>
+              <span class="sidebar-label">Dashboard</span>
+            </a>
+            <a href="../leads-management/LeadsManagement.html" data-module="leads" class="flex items-center justify-between px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">person_search</span>
+                <span class="sidebar-label">Leads &amp; CRM</span>
+              </span>
+              <span class="sidebar-label px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-sm tabular-nums">14</span>
+            </a>
+            <a href="../customer-management/CustomerManagement.html" data-module="customers" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">groups</span>
+              <span class="sidebar-label">Contacts / Customers</span>
+            </a>
+            <a href="../deals-quotations/DealsQuotations.html" data-module="quotations" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">request_quote</span>
+              <span class="sidebar-label">Quotations</span>
+            </a>
+            <a href="../dashboard/Dashboard.html#calendar" data-module="calendar" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">calendar_month</span>
+              <span class="sidebar-label">Calendar &amp; Follow-ups</span>
+            </a>
+          </div>
+
+          <div class="nav-group flex flex-col gap-xs" data-group="operations">
+            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted">Operations</div>
+            <a href="../projects-management/ProjectsManagement.html" data-module="projects" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">apartment</span>
+              <span class="sidebar-label">Projects &amp; Budgets</span>
+            </a>
+            <a href="../projects-management/ProjectsManagement.html#daily-progress" data-module="daily-progress" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">task_alt</span>
+              <span class="sidebar-label">Daily Progress</span>
+            </a>
+            <a href="../procurement-inventory/ProcurementInventory.html" data-module="procurement" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">shopping_cart</span>
+              <span class="sidebar-label">Purchase Orders</span>
+            </a>
+            <a href="../procurement-inventory/ProcurementInventory.html#inventory" data-module="inventory" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">inventory_2</span>
+              <span class="sidebar-label">Inventory &amp; Stock</span>
+            </a>
+            <a href="../procurement-inventory/ProcurementInventory.html#material-requests" data-module="material-requests" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">engineering</span>
+              <span class="sidebar-label">Material Requests</span>
+            </a>
+          </div>
+
+          <div class="nav-group flex flex-col gap-xs" data-group="finance">
+            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted">Finance</div>
+            <a href="../invoices-payments/InvoicesPayments.html" data-module="invoices" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">receipt_long</span>
+              <span class="sidebar-label">Invoices</span>
+            </a>
+            <a href="../invoices-payments/InvoicesPayments.html#payments" data-module="payments" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">payments</span>
+              <span class="sidebar-label">Payments</span>
+            </a>
+            <a href="../finance-accounting/FinanceAccounting.html#expenses" data-module="site-expenses" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">account_balance_wallet</span>
+              <span class="sidebar-label">Site Expenses</span>
+            </a>
+            <a href="../finance-accounting/FinanceAccounting.html" data-module="accounting" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">account_balance</span>
+              <span class="sidebar-label">Ledgers &amp; Bank</span>
+            </a>
+          </div>
+
+          <div class="nav-group flex flex-col gap-xs" data-group="management">
+            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted">Management</div>
+            <a href="../dashboard/Dashboard.html#hr" data-module="hr" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">badge</span>
+              <span class="sidebar-label">Payroll &amp; HR</span>
+            </a>
+            <a href="../analytics-reports/AnalyticsReports.html" data-module="reports" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">analytics</span>
+              <span class="sidebar-label">Analytics &amp; Reports</span>
+            </a>
+            <a href="../roles-permissions/RolesPermissions.html" data-module="roles" class="flex items-center gap-md px-sm py-sm rounded bg-primary-container text-on-primary-container font-body text-label-lg" aria-current="page">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">admin_panel_settings</span>
+              <span class="sidebar-label">Roles &amp; Permissions</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Profile + Prototype Role Preview Menu -->
+      <div class="p-md border-t border-outline relative">
+        <div id="role-preview-menu" class="hidden absolute bottom-20 left-md right-md bg-surface-card/95 border border-outline-strong rounded-md p-sm z-40 backdrop-blur-xl shadow-2xl max-h-96 overflow-y-auto">
+          <div class="px-sm py-xs border-b border-outline mb-xs">
+            <div class="font-body text-label-sm uppercase text-primary">Prototype Role Preview</div>
+            <div class="font-body text-label-sm text-on-surface-muted">Demo switcher only</div>
+          </div>
+          <div id="role-preview-options" class="flex flex-col gap-xs"></div>
+        </div>
+        <button id="role-preview-trigger" type="button" class="w-full text-left flex items-center justify-between gap-sm p-sm rounded bg-surface-card/85 border border-outline-strong/80 hover:border-primary/50 transition-colors duration-state-change backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+          <div class="flex items-center gap-sm min-w-0">
+            <div id="profile-avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-sm shrink-0">AM</div>
+            <div class="sidebar-label min-w-0">
+              <div id="profile-name" class="font-body text-label-lg text-on-surface leading-tight truncate">Arjun Mehta</div>
+              <div id="profile-role" class="font-body text-label-sm text-on-surface-muted truncate">Super Admin</div>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted shrink-0" style="font-size: 16px;" aria-hidden="true">unfold_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-2xl border-b border-outline bg-surface-sidebar/80 flex items-center justify-between gap-lg sticky top-0 z-20 backdrop-blur-xl">
+        <div class="flex items-center gap-sm font-body text-body-sm">
+          <span class="text-on-surface-muted">Management</span>
+          <span class="text-on-surface-muted">/</span>
+          <span class="text-on-surface font-semibold">Roles &amp; Permissions</span>
+          <span id="active-tier-pill" class="ml-sm px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-sm">Tier 1 • Super Admin</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+            <input id="user-search" type="search" placeholder="Search users or roles..." class="w-full rounded bg-surface-elevated/65 border border-outline pl-3xl pr-md py-xs font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button id="open-user-modal" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">person_add</span>
+            <span>Create User</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Switch Light / Dark Mode" class="w-9 h-9 rounded bg-surface-card/85 border border-outline-strong/80 text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-state-change backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+            <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+          </button>
+          <div id="header-avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-sm">AM</div>
+        </div>
+      </header>
+
+      <main class="p-2xl flex flex-col gap-xl">
+        <!-- Restricted Access Banner (shown for unauthorized preview roles) -->
+        <section id="restricted-access-view" class="hidden bg-surface-card/85 border border-danger/50 rounded-md p-2xl flex flex-col items-center text-center gap-md backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+          <div class="w-12 h-12 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">lock</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Restricted Access — Users &amp; Roles</h1>
+            <p id="restricted-role-msg" class="font-body text-body-sm text-on-surface-muted mt-xs max-w-lg">Your current preview role does not have permission to view or modify user accounts and the BRD permission matrix.</p>
+          </div>
+          <button id="switch-to-super-admin" type="button" class="px-lg py-sm rounded bg-primary text-on-primary font-body text-label-lg">Switch Prototype Preview to Super Admin</button>
+        </section>
+
+        <!-- Authorized Content -->
+        <div id="authorized-roles-view" class="flex flex-col gap-xl">
+          <!-- Page Header -->
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Access Control &amp; Role Matrix</h1>
+              <p class="font-body text-body-sm text-on-surface-muted">4-tier BRD access model: 1 Super Admin, 3 scoped Admins, 5 Department Managers, and Staff designations</p>
+            </div>
+            <div id="matrix-edit-banner" class="px-md py-xs rounded bg-success-container text-on-success-container font-body text-label-sm flex items-center gap-xs">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified_user</span>
+              <span>Matrix Editable (Super Admin)</span>
+            </div>
+          </div>
+
+          <!-- 4 Access Tier Allocation Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-4 gap-lg" aria-label="Access Tier Quotas">
+            <div class="bg-surface-card/85 border border-outline-strong/80 rounded-md p-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Tier 1 • Super Admin</span>
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm">1 / 1</span>
+              </div>
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">1 Account</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs">Unrestricted ERP, Audit &amp; Gateway</div>
+            </div>
+            <div class="bg-surface-card/85 border border-outline-strong/80 rounded-md p-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Tier 2 • Admin</span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-mono text-label-sm">3 / 3</span>
+              </div>
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">3 Accounts</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs">Ops &amp; Projects • Finance • Sales</div>
+            </div>
+            <div class="bg-surface-card/85 border border-outline-strong/80 rounded-md p-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Tier 3 • Dept Managers</span>
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm">5 / 5</span>
+              </div>
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">5 Accounts</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs">1 Manager per Department</div>
+            </div>
+            <div class="bg-surface-card/85 border border-outline-strong/80 rounded-md p-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Tier 4 • Staff</span>
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-mono text-label-sm">Active</span>
+              </div>
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">18 Accounts</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs">5 Designation Profiles (Own/Assigned)</div>
+            </div>
+          </section>
+
+          <!-- User Directory Table -->
+          <section class="bg-surface-card/85 border border-outline-strong/80 rounded-md overflow-hidden backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+            <div class="p-xl border-b border-outline flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">User Accounts &amp; Role Assignment</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Manage designation, department scope, assigned role, and account activation</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <select id="dept-filter" class="rounded bg-surface-elevated/65 border border-outline px-md py-xs font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all">All Departments</option>
+                  <option value="Executive">Executive</option>
+                  <option value="Operations">Operations &amp; Projects</option>
+                  <option value="Finance">Finance &amp; Accounts</option>
+                  <option value="Sales">Sales &amp; CRM</option>
+                  <option value="Procurement">Procurement &amp; Stores</option>
+                  <option value="HR">Human Resources</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-elevated/65">
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">User</th>
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Designation</th>
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Department</th>
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Assigned Role</th>
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Status</th>
+                    <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody" class="divide-y divide-outline font-body text-body-sm"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 14x10 BRD Permission Matrix -->
+          <section class="bg-surface-card/85 border border-outline-strong/80 rounded-md overflow-hidden backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+            <div class="p-xl border-b border-outline flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">BRD Module &amp; Action Permission Matrix</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">14 system modules across 10 role profiles. Click any cell (when Super Admin) to cycle permission level.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-xs font-body text-label-sm">
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container">Full</span>
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container">Approve</span>
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container">Edit / Own</span>
+                <span class="px-sm py-xs rounded-full bg-surface-elevated text-on-surface-muted border border-outline">View</span>
+                <span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container">No Access</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[560px]">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 z-10 bg-surface-elevated border-b border-outline">
+                  <tr>
+                    <th scope="col" class="sticky left-0 z-20 bg-surface-elevated px-lg py-md font-body text-label-sm uppercase text-on-surface-muted border-r border-outline min-w-[200px]">Module</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Super Admin</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Admin</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Finance Mgr</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Accountant</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Sales Mgr</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Sales Exec</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Project Mgr</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Site Sup</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">Procurement</th>
+                    <th scope="col" class="px-md py-md font-body text-label-sm uppercase text-on-surface text-center">HR</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody" class="divide-y divide-outline font-body text-body-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit User Modal -->
+  <div id="user-modal" class="hidden fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-lg">
+    <div class="w-full max-w-lg bg-surface-card/95 border border-outline-strong rounded-md p-xl flex flex-col gap-lg backdrop-blur-xl shadow-2xl">
+      <div class="flex items-center justify-between border-b border-outline pb-md">
+        <h3 id="user-modal-title" class="font-headline text-headline-md text-on-surface">Create User Account</h3>
+        <button id="close-user-modal" type="button" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+        </button>
+      </div>
+      <div id="user-modal-form-body" class="flex flex-col gap-lg">
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs col-span-2">
+            <span class="font-body text-label-lg text-on-surface">Full Name</span>
+            <input id="u-name" type="text" placeholder="e.g. Kavita Deshpande" class="rounded bg-surface-elevated/65 border border-outline px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-lg text-on-surface">Designation</span>
+            <input id="u-designation" type="text" placeholder="e.g. Site Supervisor" class="rounded bg-surface-elevated/65 border border-outline px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-lg text-on-surface">Department</span>
+            <select id="u-dept" class="rounded bg-surface-elevated/65 border border-outline px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Operations">Operations</option>
+              <option value="Finance">Finance</option>
+              <option value="Sales">Sales</option>
+              <option value="Procurement">Procurement</option>
+              <option value="HR">HR</option>
+              <option value="Executive">Executive</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-lg text-on-surface">Assigned Role</span>
+            <select id="u-role" class="rounded bg-surface-elevated/65 border border-outline px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Admin 1 — Operations</option>
+              <option>Admin 2 — Finance</option>
+              <option>Admin 3 — Sales</option>
+              <option>Sales Manager</option>
+              <option>Finance Manager</option>
+              <option>Project Manager</option>
+              <option>Procurement Manager</option>
+              <option>HR Manager</option>
+              <option>Accountant</option>
+              <option>Sales Executive</option>
+              <option>Site Supervisor</option>
+              <option>Storekeeper</option>
+              <option>HR Staff</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-lg text-on-surface">Account Status</span>
+            <select id="u-status" class="rounded bg-surface-elevated/65 border border-outline px-md py-sm text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Credential Generation Section -->
+        <div class="rounded-md bg-surface-elevated/50 border border-outline p-md flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-success" style="font-size: 16px;" aria-hidden="true">key</span>
+              <span class="font-body text-label-lg text-on-surface">Sign-In Credentials (Admin-Issued)</span>
+            </div>
+            <button id="generate-creds-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-card border border-outline text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">refresh</span>
+              <span>Auto-Generate</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-body text-label-sm text-on-surface-muted">Username</span>
+              <input id="u-username" type="text" placeholder="kavita.deshpande" class="rounded bg-surface-card border border-outline px-md py-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <div class="flex flex-col gap-xs">
+              <label for="u-password" class="font-body text-label-sm text-on-surface-muted">Temporary Password</label>
+              <div class="relative flex items-center">
+                <input id="u-password" type="text" placeholder="Auto-generated password" class="w-full rounded bg-surface-card border border-outline pl-md pr-16 py-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <button id="u-pw-toggle" type="button" aria-label="Toggle password visibility" class="absolute right-8 w-6 h-6 rounded text-on-surface-muted hover:text-on-surface flex items-center justify-center">
+                  <span id="u-pw-toggle-icon" class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">visibility_off</span>
+                </button>
+                <button id="u-pw-copy" type="button" aria-label="Copy temporary password" class="absolute right-2 w-6 h-6 rounded text-on-surface-muted hover:text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <label class="flex items-center gap-sm cursor-pointer">
+            <input id="u-force-reset" type="checkbox" checked class="rounded bg-surface-card border-outline text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-muted">Require password change on first Sign In</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-sm pt-md border-t border-outline">
+          <button id="cancel-user-modal" type="button" class="px-lg py-sm rounded bg-surface-elevated/65 border border-outline text-on-surface font-body text-label-lg">Cancel</button>
+          <button id="save-user-modal" type="button" class="px-lg py-sm rounded bg-primary text-on-primary font-body text-label-lg">Save &amp; Issue Credentials</button>
+        </div>
+      </div>
+
+      <!-- Provisioned Credentials Summary State -->
+      <div id="user-modal-provisioned" class="hidden flex flex-col gap-lg">
+        <div class="rounded bg-success-container border border-success px-md py-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined text-on-success-container shrink-0" style="font-size: 18px;" aria-hidden="true">verified_user</span>
+          <span class="font-body text-body-sm text-on-success-container">Account saved and sign-in credentials are ready to share.</span>
+        </div>
+        <div class="rounded-md bg-surface-elevated/60 border border-outline p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-body text-label-sm text-on-surface-muted">Assigned Role</span>
+            <span id="prov-role" class="font-body text-label-lg text-on-surface">Site Supervisor</span>
+          </div>
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-body text-label-sm text-on-surface-muted">Sign-In Username</span>
+            <span id="prov-username" class="font-mono text-mono-sm text-on-surface">kavita.deshpande</span>
+          </div>
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-body text-label-sm text-on-surface-muted">Temporary Password</span>
+            <span id="prov-password" class="font-mono text-mono-sm text-success">BC#8492Kx!</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-sm pt-md border-t border-outline">
+          <button id="copy-all-creds" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-elevated border border-outline text-on-surface font-body text-label-lg hover:border-primary">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">content_copy</span>
+            <span id="copy-all-label">Copy Credentials</span>
+          </button>
+          <button id="done-user-modal" type="button" class="px-lg py-sm rounded bg-primary text-on-primary font-body text-label-lg">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROLES = [
+      { id: 'super_admin', label: 'Super Admin', name: 'Arjun Mehta', initials: 'AM', tier: 'Tier 1 • Super Admin', modules: 'all' },
+      { id: 'admin_ops', label: 'Admin 1 — Operations', name: 'Vikram Sethi', initials: 'VS', tier: 'Tier 2 • Admin (Ops)', modules: ['dashboard','projects','daily-progress','procurement','inventory','material-requests','site-expenses','reports','roles'] },
+      { id: 'admin_fin', label: 'Admin 2 — Finance', name: 'Meenakshi Iyer', initials: 'MI', tier: 'Tier 2 • Admin (Finance)', modules: ['dashboard','invoices','payments','site-expenses','accounting','hr','reports','roles'] },
+      { id: 'admin_sales', label: 'Admin 3 — Sales', name: 'Kabir Malhotra', initials: 'KM', tier: 'Tier 2 • Admin (Sales)', modules: ['dashboard','leads','customers','quotations','calendar','projects','reports','roles'] },
+      { id: 'sales_mgr', label: 'Sales Manager', name: 'Rohan Kapoor', initials: 'RK', tier: 'Tier 3 • Dept Manager', modules: ['dashboard','leads','quotations','projects','reports','calendar'] },
+      { id: 'fin_mgr', label: 'Finance Manager', name: 'Ananya Iyer', initials: 'AI', tier: 'Tier 3 • Dept Manager', modules: ['dashboard','invoices','payments','accounting','site-expenses','hr','reports'] },
+      { id: 'proj_mgr', label: 'Project Manager', name: 'Karthik Nair', initials: 'KN', tier: 'Tier 3 • Dept Manager', modules: ['dashboard','projects','site-expenses','procurement','inventory','reports'] },
+      { id: 'proc_mgr', label: 'Procurement Manager', name: 'Sandeep Kulkarni', initials: 'SK', tier: 'Tier 3 • Dept Manager', modules: ['dashboard','procurement','inventory','material-requests','reports'] },
+      { id: 'hr_mgr', label: 'HR Manager', name: 'Priya Menon', initials: 'PM', tier: 'Tier 3 • Dept Manager', modules: ['dashboard','hr','reports'] },
+      { id: 'accountant', label: 'Accountant', name: 'Deepak Joshi', initials: 'DJ', tier: 'Tier 4 • Staff', modules: ['dashboard','invoices','payments','accounting','reports'] },
+      { id: 'sales_exec', label: 'Sales Executive', name: 'Neha Sharma', initials: 'NS', tier: 'Tier 4 • Staff', modules: ['dashboard','leads','quotations','calendar'] },
+      { id: 'site_sup', label: 'Site Supervisor', name: 'Sanjay Verma', initials: 'SV', tier: 'Tier 4 • Staff', modules: ['dashboard','projects','site-expenses','material-requests','daily-progress'] },
+      { id: 'storekeeper', label: 'Storekeeper', name: 'Manoj Tiwari', initials: 'MT', tier: 'Tier 4 • Staff', modules: ['dashboard','inventory','material-requests'] },
+      { id: 'hr_staff', label: 'HR Staff', name: 'Ritika Bose', initials: 'RB', tier: 'Tier 4 • Staff', modules: ['dashboard','hr'] }
+    ];
+
+    const USERS = [
+      { id: 1, name: 'Arjun Mehta', email: 'arjun.mehta@buildcore.in', designation: 'Managing Director', dept: 'Executive', role: 'Super Admin', status: 'Active' },
+      { id: 2, name: 'Vikram Sethi', email: 'vikram.sethi@buildcore.in', designation: 'VP Operations', dept: 'Operations', role: 'Admin 1 — Operations', status: 'Active' },
+      { id: 3, name: 'Meenakshi Iyer', email: 'meenakshi@buildcore.in', designation: 'VP Finance', dept: 'Finance', role: 'Admin 2 — Finance', status: 'Active' },
+      { id: 4, name: 'Kabir Malhotra', email: 'kabir.m@buildcore.in', designation: 'VP Sales & CRM', dept: 'Sales', role: 'Admin 3 — Sales', status: 'Active' },
+      { id: 5, name: 'Rohan Kapoor', email: 'rohan.k@buildcore.in', designation: 'Sales Manager', dept: 'Sales', role: 'Sales Manager', status: 'Active' },
+      { id: 6, name: 'Ananya Iyer', email: 'ananya.i@buildcore.in', designation: 'Finance Manager', dept: 'Finance', role: 'Finance Manager', status: 'Active' },
+      { id: 7, name: 'Karthik Nair', email: 'karthik.n@buildcore.in', designation: 'Project Manager', dept: 'Operations', role: 'Project Manager', status: 'Active' },
+      { id: 8, name: 'Sandeep Kulkarni', email: 'sandeep.k@buildcore.in', designation: 'Procurement Manager', dept: 'Procurement', role: 'Procurement Manager', status: 'Active' },
+      { id: 9, name: 'Priya Menon', email: 'priya.m@buildcore.in', designation: 'HR Manager', dept: 'HR', role: 'HR Manager', status: 'Active' },
+      { id: 10, name: 'Deepak Joshi', email: 'deepak.j@buildcore.in', designation: 'Senior Accountant', dept: 'Finance', role: 'Accountant', status: 'Active' },
+      { id: 11, name: 'Neha Sharma', email: 'neha.s@buildcore.in', designation: 'Sales Executive', dept: 'Sales', role: 'Sales Executive', status: 'Active' },
+      { id: 12, name: 'Sanjay Verma', email: 'sanjay.v@buildcore.in', designation: 'Site Supervisor', dept: 'Operations', role: 'Site Supervisor', status: 'Active' },
+      { id: 13, name: 'Manoj Tiwari', email: 'manoj.t@buildcore.in', designation: 'Storekeeper', dept: 'Procurement', role: 'Storekeeper', status: 'Inactive' }
+    ];
+
+    const MATRIX_ROWS = [
+      { module: 'Leads and CRM', perms: ['Full','Edit','No Access','No Access','Full','Own','No Access','No Access','No Access','No Access'] },
+      { module: 'Quotations', perms: ['Full','Approve','View','No Access','Approve','Own','View','No Access','No Access','No Access'] },
+      { module: 'Invoices', perms: ['Full','Approve','Approve','Edit','View','No Access','View','No Access','No Access','No Access'] },
+      { module: 'Payments and Gateway', perms: ['Full','Approve','Approve','Edit','No Access','No Access','No Access','No Access','No Access','No Access'] },
+      { module: 'Ledgers and Journal', perms: ['Full','View','Approve','Edit','No Access','No Access','No Access','No Access','No Access','No Access'] },
+      { module: 'Bank Reconciliation', perms: ['Full','View','Approve','Edit','No Access','No Access','No Access','No Access','No Access','No Access'] },
+      { module: 'Projects and Budgets', perms: ['Full','Approve','View','No Access','View','No Access','Edit','Own','View','No Access'] },
+      { module: 'Site Expenses', perms: ['Full','Approve','Approve','Edit','No Access','No Access','Approve','Own','No Access','No Access'] },
+      { module: 'Purchase Orders', perms: ['Full','Approve','View','No Access','No Access','No Access','Approve','View','Full','No Access'] },
+      { module: 'Inventory', perms: ['Full','Edit','No Access','No Access','No Access','No Access','View','Own','Full','No Access'] },
+      { module: 'Payroll and HR', perms: ['Full','View','Approve','View','No Access','No Access','No Access','No Access','No Access','Full'] },
+      { module: 'Reports', perms: ['Full','Edit','Edit','Own','Edit','Own','Edit','Own','Edit','Edit'] },
+      { module: 'Users and Roles', perms: ['Full','Edit','No Access','No Access','No Access','No Access','No Access','No Access','No Access','No Access'] },
+      { module: 'Audit Log and Settings', perms: ['Full','View','No Access','No Access','No Access','No Access','No Access','No Access','No Access','No Access'] }
+    ];
+
+    const PERM_CYCLE = ['Full', 'Approve', 'Edit', 'Own', 'View', 'No Access'];
+    function badgeClass(p) {
+      if (p === 'Full') return 'bg-success-container text-on-success-container';
+      if (p === 'Approve') return 'bg-primary-container text-on-primary-container';
+      if (p === 'Edit' || p === 'Own') return 'bg-warning-container text-on-warning-container';
+      if (p === 'View') return 'bg-surface-elevated text-on-surface-muted border border-outline';
+      return 'bg-danger-container text-on-danger-container';
+    }
+
+    let currentRoleId = localStorage.getItem('buildcore-role') || 'super_admin';
+    let editingUserId = null;
+
+    function renderRoleMenu() {
+      const container = document.getElementById('role-preview-options');
+      container.innerHTML = ROLES.map(r => {
+        const active = r.id === currentRoleId;
+        return `<button type="button" data-role-id="${r.id}" class="role-opt w-full text-left px-sm py-xs rounded flex items-center justify-between text-body-sm ${active ? 'bg-primary-container text-on-primary-container font-semibold' : 'text-on-surface hover:bg-surface-elevated'}">
+          <span>${r.label}</span>
+          <span class="font-mono text-label-sm text-on-surface-muted">${r.initials}</span>
+        </button>`;
+      }).join('');
+      container.querySelectorAll('.role-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentRoleId = btn.dataset.roleId;
+          localStorage.setItem('buildcore-role', currentRoleId);
+          document.getElementById('role-preview-menu').classList.add('hidden');
+          applyRoleState();
+        });
+      });
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById('user-search').value || '').toLowerCase();
+      const dept = document.getElementById('dept-filter').value;
+      const canEdit = currentRoleId === 'super_admin' || currentRoleId.startsWith('admin_');
+      const filtered = USERS.filter(u => (dept === 'all' || u.dept === dept) && (u.name.toLowerCase().includes(q) || u.role.toLowerCase().includes(q) || u.designation.toLowerCase().includes(q)));
+      document.getElementById('users-tbody').innerHTML = filtered.map(u => {
+        const isActive = u.status === 'Active';
+        return `<tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+          <td class="px-lg py-md">
+            <div class="font-semibold text-on-surface">${u.name}</div>
+            <div class="font-mono text-mono-sm text-on-surface-muted">${u.email}</div>
+          </td>
+          <td class="px-lg py-md text-on-surface">${u.designation}</td>
+          <td class="px-lg py-md text-on-surface-muted">${u.dept}</td>
+          <td class="px-lg py-md"><span class="inline-block whitespace-nowrap px-sm py-xs rounded-full bg-primary-container text-on-primary-container text-label-sm">${u.role}</span></td>
+          <td class="px-lg py-md"><span class="inline-block whitespace-nowrap px-sm py-xs rounded-full ${isActive ? 'bg-success-container text-on-success-container' : 'bg-danger-container text-on-danger-container'} text-label-sm">${u.status}</span></td>
+          <td class="px-lg py-md text-right">
+            <div class="inline-flex items-center gap-sm">
+              <button type="button" data-edit-user="${u.id}" ${!canEdit ? 'disabled' : ''} class="px-sm py-xs rounded bg-surface-elevated border border-outline text-label-sm ${canEdit ? 'text-on-surface hover:border-primary' : 'text-on-surface-muted cursor-not-allowed'}">Edit</button>
+              <button type="button" data-toggle-user="${u.id}" ${!canEdit || u.role === 'Super Admin' ? 'disabled' : ''} class="px-sm py-xs rounded bg-surface-elevated border border-outline text-label-sm ${canEdit && u.role !== 'Super Admin' ? (isActive ? 'text-on-danger-container hover:border-outline-strong' : 'text-on-success-container hover:border-outline-strong') : 'text-on-surface-muted cursor-not-allowed'}">${isActive ? 'Deactivate' : 'Activate'}</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      document.querySelectorAll('[data-toggle-user]').forEach(b => b.addEventListener('click', () => {
+        const u = USERS.find(x => x.id === Number(b.dataset.toggleUser));
+        if (u) { u.status = u.status === 'Active' ? 'Inactive' : 'Active'; renderUsers(); }
+      }));
+      document.querySelectorAll('[data-edit-user]').forEach(b => b.addEventListener('click', () => {
+        const u = USERS.find(x => x.id === Number(b.dataset.editUser));
+        if (!u) return;
+        editingUserId = u.id;
+        document.getElementById('user-modal-title').textContent = 'Edit User Account';
+        document.getElementById('user-modal-form-body').classList.remove('hidden');
+        document.getElementById('user-modal-provisioned').classList.add('hidden');
+        document.getElementById('u-name').value = u.name;
+        document.getElementById('u-designation').value = u.designation;
+        document.getElementById('u-dept').value = u.dept;
+        document.getElementById('u-role').value = u.role;
+        document.getElementById('u-status').value = u.status;
+        document.getElementById('u-username').value = u.email.split('@')[0];
+        document.getElementById('u-password').value = '';
+        document.getElementById('u-password').placeholder = 'Leave blank or click Auto-Generate to reset';
+        document.getElementById('user-modal').classList.remove('hidden');
+      }));
+    }
+
+    function renderMatrix() {
+      const canModifyMatrix = currentRoleId === 'super_admin';
+      const banner = document.getElementById('matrix-edit-banner');
+      if (canModifyMatrix) {
+        banner.className = 'px-md py-xs rounded bg-success-container text-on-success-container font-body text-label-sm flex items-center gap-xs';
+        banner.innerHTML = '<span class="material-symbols-outlined" style="font-size: 16px;">verified_user</span><span>Matrix Editable (Super Admin)</span>';
+      } else {
+        banner.className = 'px-md py-xs rounded bg-warning-container text-on-warning-container font-body text-label-sm flex items-center gap-xs';
+        banner.innerHTML = '<span class="material-symbols-outlined" style="font-size: 16px;">lock</span><span>Read-Only Matrix (Super Admin Required to Edit)</span>';
+      }
+
+      document.getElementById('matrix-tbody').innerHTML = MATRIX_ROWS.map((row, rIdx) => {
+        const cells = row.perms.map((p, cIdx) => {
+          const clickable = canModifyMatrix && cIdx > 0;
+          return `<td class="px-sm py-sm text-center">
+            <button type="button" data-r="${rIdx}" data-c="${cIdx}" ${!clickable ? 'disabled' : ''} class="px-sm py-xs rounded-full text-label-sm font-semibold ${badgeClass(p)} ${clickable ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}">${p}</button>
+          </td>`;
+        }).join('');
+        return `<tr class="hover:bg-surface-elevated/50 transition-colors duration-state-change">
+          <td class="sticky left-0 bg-surface-card px-lg py-md font-semibold text-on-surface border-r border-outline">${row.module}</td>
+          ${cells}
+        </tr>`;
+      }).join('');
+
+      if (canModifyMatrix) {
+        document.querySelectorAll('#matrix-tbody button[data-r]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = Number(btn.dataset.r), c = Number(btn.dataset.c);
+            const cur = MATRIX_ROWS[r].perms[c];
+            MATRIX_ROWS[r].perms[c] = PERM_CYCLE[(PERM_CYCLE.indexOf(cur) + 1) % PERM_CYCLE.length];
+            renderMatrix();
+          });
+        });
+      }
+    }
+
+    function applyRoleState() {
+      const role = ROLES.find(r => r.id === currentRoleId) || ROLES[0];
+      document.getElementById('profile-avatar').textContent = role.initials;
+      document.getElementById('header-avatar').textContent = role.initials;
+      document.getElementById('profile-name').textContent = role.name;
+      document.getElementById('profile-role').textContent = role.label;
+      document.getElementById('active-tier-pill').textContent = role.tier;
+
+      // Sidebar visibility
+      document.querySelectorAll('#sidebar-nav a[data-module]').forEach(link => {
+        const mod = link.dataset.module;
+        const show = role.modules === 'all' || role.modules.includes(mod);
+        link.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('#sidebar-nav .nav-group').forEach(grp => {
+        const visible = Array.from(grp.querySelectorAll('a[data-module]')).some(a => !a.classList.contains('hidden'));
+        grp.classList.toggle('hidden', !visible);
+      });
+
+      const hasAccess = role.modules === 'all' || role.modules.includes('roles');
+      document.getElementById('restricted-access-view').classList.toggle('hidden', hasAccess);
+      document.getElementById('authorized-roles-view').classList.toggle('hidden', !hasAccess);
+      document.getElementById('open-user-modal').classList.toggle('hidden', !hasAccess);
+
+      renderRoleMenu();
+      if (hasAccess) {
+        renderUsers();
+        renderMatrix();
+      }
+    }
+
+    document.getElementById('role-preview-trigger').addEventListener('click', () => {
+      document.getElementById('role-preview-menu').classList.toggle('hidden');
+    });
+    document.getElementById('switch-to-super-admin').addEventListener('click', () => {
+      currentRoleId = 'super_admin';
+      localStorage.setItem('buildcore-role', currentRoleId);
+      applyRoleState();
+    });
+    document.getElementById('user-search').addEventListener('input', renderUsers);
+    document.getElementById('dept-filter').addEventListener('change', renderUsers);
+
+    const userModal = document.getElementById('user-modal');
+    const uNameInput = document.getElementById('u-name');
+    const uUsernameInput = document.getElementById('u-username');
+    const uPasswordInput = document.getElementById('u-password');
+
+    function makeTempPassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      let out = 'BC#';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out + '!';
+    }
+
+    function syncUsernameFromName() {
+      if (editingUserId) return;
+      const slug = (uNameInput.value || '').trim().toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, '.');
+      uUsernameInput.value = slug || 'new.member';
+    }
+
+    uNameInput.addEventListener('input', syncUsernameFromName);
+
+    document.getElementById('generate-creds-btn').addEventListener('click', () => {
+      if (!uUsernameInput.value.trim()) syncUsernameFromName();
+      uPasswordInput.value = makeTempPassword();
+    });
+
+    document.getElementById('u-pw-toggle').addEventListener('click', () => {
+      const isText = uPasswordInput.type === 'text';
+      uPasswordInput.type = isText ? 'password' : 'text';
+      document.getElementById('u-pw-toggle-icon').textContent = isText ? 'visibility' : 'visibility_off';
+    });
+
+    document.getElementById('u-pw-copy').addEventListener('click', () => {
+      if (navigator.clipboard && uPasswordInput.value) {
+        navigator.clipboard.writeText(uPasswordInput.value).catch(() => {});
+      }
+    });
+
+    document.getElementById('open-user-modal').addEventListener('click', () => {
+      editingUserId = null;
+      document.getElementById('user-modal-title').textContent = 'Create User Account';
+      document.getElementById('user-modal-form-body').classList.remove('hidden');
+      document.getElementById('user-modal-provisioned').classList.add('hidden');
+      uNameInput.value = '';
+      document.getElementById('u-designation').value = '';
+      uUsernameInput.value = '';
+      uPasswordInput.value = makeTempPassword();
+      uPasswordInput.type = 'text';
+      document.getElementById('u-pw-toggle-icon').textContent = 'visibility_off';
+      userModal.classList.remove('hidden');
+    });
+
+    ['close-user-modal','cancel-user-modal','done-user-modal'].forEach(id => document.getElementById(id).addEventListener('click', () => userModal.classList.add('hidden')));
+
+    document.getElementById('save-user-modal').addEventListener('click', () => {
+      const name = uNameInput.value.trim() || 'New Team Member';
+      const designation = document.getElementById('u-designation').value.trim() || 'Executive';
+      const dept = document.getElementById('u-dept').value;
+      const role = document.getElementById('u-role').value;
+      const status = document.getElementById('u-status').value;
+      const username = (uUsernameInput.value.trim() || name.toLowerCase().replace(/\s+/g,'.')).replace(/@.*/, '');
+      const tempPass = uPasswordInput.value.trim();
+
+      if (editingUserId) {
+        const u = USERS.find(x => x.id === editingUserId);
+        if (u) Object.assign(u, { name, email: username + '@buildcore.in', designation, dept, role, status });
+      } else {
+        USERS.unshift({ id: Date.now(), name, email: username + '@buildcore.in', designation, dept, role, status });
+      }
+      renderUsers();
+
+      if (tempPass) {
+        document.getElementById('user-modal-title').textContent = 'Credentials Provisioned';
+        document.getElementById('prov-role').textContent = role;
+        document.getElementById('prov-username').textContent = username;
+        document.getElementById('prov-password').textContent = tempPass;
+        document.getElementById('copy-all-label').textContent = 'Copy Credentials';
+        document.getElementById('user-modal-form-body').classList.add('hidden');
+        document.getElementById('user-modal-provisioned').classList.remove('hidden');
+      } else {
+        userModal.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('copy-all-creds').addEventListener('click', () => {
+      const text = `BuildCore CRM Sign-In\nUsername: ${document.getElementById('prov-username').textContent}\nPassword: ${document.getElementById('prov-password').textContent}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      document.getElementById('copy-all-label').textContent = 'Copied!';
+    });
+
+    const sidebar = document.getElementById('app-sidebar');
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      sidebar.classList.toggle('w-64');
+      sidebar.classList.toggle('w-20');
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden'));
+    });
+
+    applyRoleState();
+  </script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-toggle-icon');
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        root.classList.toggle('light', isLight);
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+      }
+      const saved = localStorage.getItem('buildcore-theme');
+      if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      else applyTheme(root.classList.contains('light') ? 'light' : 'dark');
+      if (btn) btn.addEventListener('click', () => {
+        const next = root.classList.contains('light') ? 'dark' : 'light';
+        localStorage.setItem('buildcore-theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+
+
+</body></html>
