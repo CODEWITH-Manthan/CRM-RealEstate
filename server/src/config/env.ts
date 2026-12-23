@@ -1,7 +1,12 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
+import { PAYMENT_PROVIDERS, WHATSAPP_PROVIDERS } from '../utils/constants';
 
 dotenv.config();
+
+/** Treat `KEY=` (empty string from dotenv) as unset, so defaults and optional() apply. */
+const blankAsUnset = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((value) => (value === '' ? undefined : value), schema);
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'staging', 'production', 'test']).default('development'),
@@ -14,10 +19,18 @@ const envSchema = z.object({
   REFRESH_TOKEN_EXPIRES_IN: z.string().default('7d'),
   ENCRYPTION_KEY: z.string().optional(),
   FRONTEND_URL: z.string().url().default('http://localhost:5173'),
-  PAYMENT_PROVIDER: z.string().optional(),
+  // [PLACEHOLDER] Company GST registration used for CGST+SGST vs IGST and invoice snapshots.
+  COMPANY_STATE_CODE: blankAsUnset(
+    z.string().regex(/^\d{2}$/, 'must be a 2-digit GST state code').default('27'),
+  ),
+  COMPANY_GSTIN: blankAsUnset(z.string().trim().toUpperCase().optional()),
+  // Password for seeded demo users. Never used in production.
+  DEMO_PASSWORD: blankAsUnset(z.string().min(8).optional()),
+  PAYMENT_PROVIDER: blankAsUnset(z.enum(PAYMENT_PROVIDERS).default('none')),
   PAYMENT_KEY_ID: z.string().optional(),
   PAYMENT_KEY_SECRET: z.string().optional(),
   PAYMENT_WEBHOOK_SECRET: z.string().optional(),
+  WHATSAPP_PROVIDER: blankAsUnset(z.enum(WHATSAPP_PROVIDERS).default('none')),
   WHATSAPP_VERIFY_TOKEN: z.string().optional(),
   WHATSAPP_APP_SECRET: z.string().optional(),
   INSTAGRAM_APP_SECRET: z.string().optional(),
@@ -37,6 +50,19 @@ if (parsed.data.NODE_ENV === 'production') {
   ) {
     throw new Error('Production environment must define strong ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET.');
   }
+  // Mock adapters are development-only (API_CONTRACT section 11).
+  if (parsed.data.PAYMENT_PROVIDER === 'mock' || parsed.data.WHATSAPP_PROVIDER === 'mock') {
+    throw new Error('Mock PAYMENT_PROVIDER / WHATSAPP_PROVIDER cannot be used when NODE_ENV=production.');
+  }
+}
+
+const gstin = parsed.data.COMPANY_GSTIN;
+if (gstin && gstin.slice(0, 2) !== parsed.data.COMPANY_STATE_CODE) {
+  throw new Error('COMPANY_GSTIN must start with COMPANY_STATE_CODE.');
+}
+
+if (parsed.data.PAYMENT_PROVIDER === 'mock' && !parsed.data.PAYMENT_WEBHOOK_SECRET) {
+  throw new Error('PAYMENT_PROVIDER=mock requires PAYMENT_WEBHOOK_SECRET to sign webhooks.');
 }
 
 export const env = parsed.data;

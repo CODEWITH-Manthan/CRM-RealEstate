@@ -135,6 +135,63 @@ export const STOCK_MOVEMENT_TYPES = [
 ] as const;
 export type StockMovementType = (typeof STOCK_MOVEMENT_TYPES)[number];
 
+export const ITEM_TYPES = ['material', 'labour', 'service'] as const;
+export type ItemType = (typeof ITEM_TYPES)[number];
+
+/** [PLACEHOLDER] Default GST rate when an item has none (18%). Needs accountant sign-off. */
+export const DEFAULT_GST_RATE_BPS = 1800;
+
+/** Indian GST state code: two digits, e.g. "27" (Maharashtra). */
+export const GST_STATE_CODE_PATTERN = /^\d{2}$/;
+
+export const SUPPLY_TYPES = ['intra_state', 'inter_state'] as const;
+export type SupplyType = (typeof SUPPLY_TYPES)[number];
+
+export const LEAD_ACTIVITY_TYPES = [
+  'call',
+  'note',
+  'whatsapp',
+  'email',
+  'site_visit',
+  'follow_up',
+  'stage_change',
+  'assignment',
+] as const;
+export type LeadActivityType = (typeof LEAD_ACTIVITY_TYPES)[number];
+
+/** Types a user can schedule as a follow-up (quotation_expiry is derived on read, never stored). */
+export const FOLLOW_UP_TYPES = ['follow_up_call', 'site_visit', 'whatsapp_template'] as const;
+export type FollowUpType = (typeof FOLLOW_UP_TYPES)[number];
+
+export const MILESTONE_STATUSES = ['upcoming', 'in_progress', 'completed'] as const;
+export type MilestoneStatus = (typeof MILESTONE_STATUSES)[number];
+
+export const GATEWAY_EVENT_PROCESSING_STATUSES = [
+  'received',
+  'processed',
+  'duplicate',
+  'failed',
+  'rejected_signature',
+] as const;
+export type GatewayEventProcessingStatus = (typeof GATEWAY_EVENT_PROCESSING_STATUSES)[number];
+
+export const MESSAGE_CHANNELS = ['whatsapp'] as const;
+export type MessageChannel = (typeof MESSAGE_CHANNELS)[number];
+
+export const MESSAGE_DIRECTIONS = ['inbound', 'outbound'] as const;
+export type MessageDirection = (typeof MESSAGE_DIRECTIONS)[number];
+
+export const MESSAGE_DELIVERY_STATUSES = ['queued', 'sent', 'delivered', 'read', 'failed'] as const;
+export type MessageDeliveryStatus = (typeof MESSAGE_DELIVERY_STATUSES)[number];
+
+/** Payment gateway adapters. `mock` is development-only (refused when NODE_ENV=production). */
+export const PAYMENT_PROVIDERS = ['none', 'mock'] as const;
+export type PaymentProvider = (typeof PAYMENT_PROVIDERS)[number];
+
+/** WhatsApp adapters. `mock` is development-only (refused when NODE_ENV=production). */
+export const WHATSAPP_PROVIDERS = ['none', 'mock'] as const;
+export type WhatsappProvider = (typeof WHATSAPP_PROVIDERS)[number];
+
 export const ERROR_CODES = {
   VALIDATION_ERROR: 'VALIDATION_ERROR',
   UNAUTHENTICATED: 'UNAUTHENTICATED',

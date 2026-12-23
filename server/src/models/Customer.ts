@@ -1,12 +1,16 @@
 import mongoose, { Schema, type Document, type Types } from 'mongoose';
+import { GST_STATE_CODE_PATTERN } from '../utils/constants';
 
 export interface ICustomer extends Document {
   customerCode: string;
   name: string;
+  contactName?: string;
   phone: string;
   email?: string;
   billingAddress?: string;
   siteAddress?: string;
+  city?: string;
+  stateCode: string;
   gstin?: string;
   panEncrypted?: string;
   sourceLeadId?: Types.ObjectId;
@@ -20,10 +24,14 @@ const customerSchema = new Schema<ICustomer>(
   {
     customerCode: { type: String, required: true, unique: true, trim: true },
     name: { type: String, required: true, trim: true },
+    contactName: { type: String, trim: true },
     phone: { type: String, required: true, trim: true },
     email: { type: String, trim: true, lowercase: true },
     billingAddress: { type: String },
     siteAddress: { type: String },
+    city: { type: String, trim: true },
+    // 2-digit GST state code; compared with COMPANY_STATE_CODE to choose CGST+SGST or IGST.
+    stateCode: { type: String, required: true, trim: true, match: GST_STATE_CODE_PATTERN },
     gstin: { type: String, trim: true, uppercase: true },
     panEncrypted: { type: String, select: false },
     sourceLeadId: { type: Schema.Types.ObjectId, ref: 'Lead' },
@@ -37,5 +45,12 @@ const customerSchema = new Schema<ICustomer>(
 
 customerSchema.index({ name: 1 });
 customerSchema.index({ gstin: 1 }, { sparse: true });
+
+customerSchema.pre('validate', function () {
+  // A GSTIN starts with the registrant's state code.
+  if (this.gstin && this.stateCode && this.gstin.slice(0, 2) !== this.stateCode) {
+    this.invalidate('gstin', 'GSTIN must start with the customer state code.');
+  }
+});
 
 export const Customer = mongoose.model<ICustomer>('Customer', customerSchema);
