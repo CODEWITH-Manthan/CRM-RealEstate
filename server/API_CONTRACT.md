@@ -137,6 +137,8 @@ Numbers come from `numberingsequences` through an atomic `$inc`, inside the same
 
 Demo users exist only outside production. There is one per role code in §2.1. Every demo user's password comes from the `DEMO_PASSWORD` environment variable.
 
+Demo emails are the role code at the reserved `.test` domain, for example `sales_exec@buildcore.test` or `super_admin@buildcore.test`. Create or refresh them with `npm run seed:access` (development only; it refuses to run when `NODE_ENV=production`). Re-running it resets the demo passwords and signs demo users out.
+
 ### `CurrentUser` (returned by `/users/me` and by login/refresh)
 
 ```ts

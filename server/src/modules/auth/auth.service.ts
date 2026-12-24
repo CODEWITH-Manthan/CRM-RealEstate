@@ -5,6 +5,7 @@ import { AuditLog, Role, User } from '../../models';
 import { AppError } from '../../utils/AppError';
 import { ERROR_CODES, type RoleTier } from '../../utils/constants';
 import type { AccessTokenPayload, RolePermissionEntry } from '../../middleware/auth';
+import { toCurrentUser } from '../users/currentUser';
 
 interface AuditMeta {
   ipAddress?: string;
@@ -16,37 +17,6 @@ interface RefreshTokenPayload {
   sub: string;
   sessionVersion: number;
   type: 'refresh';
-}
-
-function buildPublicUser(user: {
-  _id: unknown;
-  name: string;
-  email: string;
-  designation?: string;
-  departmentId?: unknown;
-  assignedProjectIds: unknown[];
-  roleId: unknown;
-  isActive: boolean;
-  twoFactorEnabled: boolean;
-}, role: { _id: unknown; code: string; name: string; tier: RoleTier; dataScope: string; permissions: RolePermissionEntry[] }) {
-  return {
-    id: String(user._id),
-    name: user.name,
-    email: user.email,
-    designation: user.designation,
-    departmentId: user.departmentId ? String(user.departmentId) : undefined,
-    assignedProjectIds: (user.assignedProjectIds ?? []).map(String),
-    isActive: user.isActive,
-    twoFactorEnabled: user.twoFactorEnabled,
-    role: {
-      id: String(role._id),
-      code: role.code,
-      name: role.name,
-      tier: role.tier,
-      dataScope: role.dataScope,
-      permissions: role.permissions,
-    },
-  };
 }
 
 function signTokens(user: {
@@ -152,7 +122,7 @@ export async function loginWithEmailPassword(email: string, password: string, me
   });
 
   const tokens = signTokens(user, role);
-  return { ...tokens, user: buildPublicUser(user, role) };
+  return { ...tokens, user: toCurrentUser(user, role) };
 }
 
 export async function refreshSession(refreshToken: string) {
@@ -178,7 +148,7 @@ export async function refreshSession(refreshToken: string) {
   }
 
   const tokens = signTokens(user, role);
-  return { ...tokens, user: buildPublicUser(user, role) };
+  return { ...tokens, user: toCurrentUser(user, role) };
 }
 
 export async function logoutUser(userId: string, meta: AuditMeta) {
