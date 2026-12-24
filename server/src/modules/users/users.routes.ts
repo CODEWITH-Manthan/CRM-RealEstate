@@ -5,6 +5,8 @@ import { sendSuccess } from '../../utils/apiResponse';
 import { AppError } from '../../utils/AppError';
 import { ERROR_CODES, MAX_ADMINS, MAX_SUPER_ADMINS, ROLE_TIERS } from '../../utils/constants';
 import { Role, User } from '../../models';
+import { buildRoleMatrix } from './access';
+import { loadCurrentUser } from './currentUser';
 
 export const usersRouter = Router();
 export const rolesRouter = Router();
@@ -13,7 +15,7 @@ usersRouter.get(
   '/me',
   authenticate,
   asyncHandler(async (req, res) => {
-    sendSuccess(res, req.user, 'Current user profile');
+    sendSuccess(res, await loadCurrentUser(req.user!.id), 'Current user profile');
   }),
 );
 
@@ -71,6 +73,19 @@ rolesRouter.get(
   asyncHandler(async (_req, res) => {
     const roles = await Role.find().sort({ tier: 1, name: 1 }).lean();
     sendSuccess(res, roles, 'Roles fetched');
+  }),
+);
+
+const TIER_ORDER = { SUPER_ADMIN: 0, ADMIN: 1, MANAGER: 2, STAFF: 3 } as const;
+
+rolesRouter.get(
+  '/matrix',
+  authenticate,
+  requirePermission('roles', 'view'),
+  asyncHandler(async (_req, res) => {
+    const roles = await Role.find({ isActive: true }).select('code name tier dataScope permissions').lean();
+    roles.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name));
+    sendSuccess(res, buildRoleMatrix(roles), 'Role permission matrix');
   }),
 );
 
