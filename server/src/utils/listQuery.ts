@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import type { FilterQuery, Model } from 'mongoose';
+import type { QueryFilter, Model } from 'mongoose';
 import { z, type ZodRawShape } from 'zod';
 import type { PaginationMeta } from './apiResponse';
 
@@ -29,7 +29,14 @@ export function listQuerySchema<S extends readonly [string, ...string[]], E exte
       to: z.coerce.date().optional(),
       ...(extra ?? ({} as E)),
     })
-    .refine((q) => !q.from || !q.to || q.from <= q.to, { message: 'from must be on or before to', path: ['from'] });
+    .refine(
+      (q) => {
+        // zod 4 cannot infer base keys through the generic `extra` spread, so name them here.
+        const { from, to } = q as Pick<ListQuery, 'from' | 'to'>;
+        return !from || !to || from <= to;
+      },
+      { message: 'from must be on or before to', path: ['from'] },
+    );
 }
 
 export interface ListQuery {
@@ -64,25 +71,25 @@ function escapeRegex(value: string): string {
  */
 export async function paginate<T>(
   model: Model<T>,
-  scopeFilter: FilterQuery<T>,
+  scopeFilter: QueryFilter<T>,
   query: ListQuery,
   options: ListOptions = {},
 ): Promise<{ items: unknown[]; meta: PaginationMeta }> {
-  const clauses: FilterQuery<T>[] = [scopeFilter];
+  const clauses: QueryFilter<T>[] = [scopeFilter];
 
   if (query.search && options.searchFields?.length) {
     const pattern = new RegExp(escapeRegex(query.search), 'i');
-    clauses.push({ $or: options.searchFields.map((field) => ({ [field]: pattern })) } as FilterQuery<T>);
+    clauses.push({ $or: options.searchFields.map((field) => ({ [field]: pattern })) } as QueryFilter<T>);
   }
 
   if (query.from || query.to) {
     const range: Record<string, Date> = {};
     if (query.from) range.$gte = query.from;
     if (query.to) range.$lte = query.to;
-    clauses.push({ [options.dateField ?? 'createdAt']: range } as FilterQuery<T>);
+    clauses.push({ [options.dateField ?? 'createdAt']: range } as QueryFilter<T>);
   }
 
-  const filter = (clauses.length === 1 ? scopeFilter : { $and: clauses }) as FilterQuery<T>;
+  const filter = (clauses.length === 1 ? scopeFilter : { $and: clauses }) as QueryFilter<T>;
   const skip = (query.page - 1) * query.limit;
   const sort: Record<string, 1 | -1> = { [query.sortBy]: query.sortOrder === 'asc' ? 1 : -1, _id: -1 };
 
