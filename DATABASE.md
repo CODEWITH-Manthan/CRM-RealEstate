@@ -171,7 +171,7 @@ Fields: `channel` (`whatsapp`, `instagram`, `phone`, `email`, etc.), `leadId`, `
 #### `messages`
 Fields: `conversationId`, `leadId`, `channel`, `direction`, `body`, `media[]`, `providerMessageId`, `deliveryStatus`, `sentAt`, `receivedAt`, `templateName`, `createdBy`, `rawProviderMetadata` (sanitised; avoid unnecessary personal data).
 
-Indexes: `{ conversationId: 1, createdAt: -1 }`, unique sparse `{ channel: 1, providerMessageId: 1 }`.
+Indexes: `{ conversationId: 1, createdAt: -1 }`, `{ leadId: 1, createdAt: -1 }`, unique `{ channel: 1, providerMessageId: 1 }` with a partial filter on `providerMessageId` existing (a sparse compound index would still index rows that have `channel` but no provider id).
 
 #### `calllogs`
 Fields: `leadId`, `phone`, `providerCallId`, `direction`, `startedAt`, `durationSeconds`, `outcome`, `recordingStorageKey`, `recordingAccessPolicy`, `agentId`.
@@ -254,10 +254,10 @@ Fields:
 
 Invoice types: `tax_invoice`, `proforma`, `advance`, `milestone`, `ra_bill`, `credit_note`, `debit_note`, `payment_receipt`, `vendor_bill` (confirm final classification with accounting design).
 
-Indexes: unique `{ invoiceNumber: 1 }`; `{ customerId: 1, issueDate: -1 }`; `{ projectId: 1, status: 1 }`; `{ status: 1, dueDate: 1 }`.
+Indexes: unique `{ invoiceNumber: 1 }`, partial on `invoiceNumber` being a string (drafts have no number until issued, so they must not collide); `{ customerId: 1, issueDate: -1 }`; `{ projectId: 1, status: 1 }`; `{ status: 1, dueDate: 1 }`.
 
 #### `invoicepayments`
-Fields: `invoiceId`, `paymentId`, `amountApplied`, `appliedAt`, `appliedBy`. This supports multiple payments per invoice and one payment allocated across invoices if business rules permit.
+Fields: `invoiceId`, `transactionId` (ref `financialtransactions`), `amountAppliedPaise`, `appliedAt`, `appliedBy`. Indexes: `{ invoiceId: 1, appliedAt: -1 }`, unique `{ transactionId: 1, invoiceId: 1 }`. This supports multiple payments per invoice and one payment allocated across invoices if business rules permit.
 
 #### `milestones`
 Fields: `projectId`, `name`, `sequence`, `description`, `plannedDate`, `completedAt`, `completionPercentage`, `billablePercentage`, `billableAmount`, `status`, `invoiceId`.
@@ -274,7 +274,7 @@ Fields: `transactionNumber`, `type`, `transactionDate`, `partyType`, `partyId`, 
 
 Transaction status should distinguish initiated, success, failed, pending, refunded and reconciled states as required by the workflow. Avoid conflating payment status with accounting posting status.
 
-Indexes: unique sparse `{ transactionNumber: 1 }`, unique sparse `{ gatewayProvider: 1, gatewayReference: 1 }`, `{ projectId: 1, transactionDate: -1 }`, `{ partyType: 1, partyId: 1, transactionDate: -1 }`, `{ status: 1, transactionDate: -1 }`.
+Indexes: unique sparse `{ transactionNumber: 1 }`, unique `{ gatewayProvider: 1, gatewayReference: 1 }` partial on `gatewayReference` existing, unique `{ gatewayProvider: 1, gatewayOrderId: 1 }` partial on `gatewayOrderId` existing, `{ invoiceId: 1, transactionDate: -1 }`, `{ projectId: 1, transactionDate: -1 }`, `{ partyType: 1, partyId: 1, transactionDate: -1 }`, `{ status: 1, transactionDate: -1 }`.
 
 #### `journalentries`
 Fields: `entryNumber`, `entryDate`, `financialPeriodId`, `sourceType`, `sourceId`, `description`, `projectId`, `departmentId`, `costHeadId`, `lines[]`, `totalDebit`, `totalCredit`, `status`, `approvalStatus`, `postedAt`, `postedBy`, `reversalOfId`, `reversalReason`.

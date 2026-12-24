@@ -12,18 +12,17 @@ import { healthRouter } from './modules/health/health.routes';
 import { authRouter } from './modules/auth/auth.routes';
 import { rolesRouter, usersRouter } from './modules/users/users.routes';
 import { auditRouter } from './modules/audit/audit.routes';
-import {
-  customersRouter,
-  inventoryRouter,
-  invoicesRouter,
-  journalsRouter,
-  leadsRouter,
-  projectsRouter,
-  quotationsRouter,
-  transactionsRouter,
-  vendorsRouter,
-  webhooksRouter,
-} from './modules/domain/domain.routes';
+import { dashboardRouter } from './modules/dashboard/dashboard.routes';
+import { followUpsRouter, leadSourcesRouter, leadsRouter } from './modules/leads/leads.routes';
+import { customersRouter } from './modules/customers/customers.routes';
+import { quotationsRouter } from './modules/quotations/quotations.routes';
+import { projectsRouter } from './modules/projects/projects.routes';
+import { invoicesRouter } from './modules/invoices/invoices.routes';
+import { financeRouter } from './modules/finance/finance.routes';
+import { paymentsRouter } from './modules/payments/payments.routes';
+import { inventoryRouter } from './modules/inventory/inventory.routes';
+import { vendorsRouter } from './modules/vendors/vendors.routes';
+import { webhooksRouter } from './modules/webhooks/webhooks.routes';
 
 export function createApp() {
   const app = express();
@@ -61,15 +60,18 @@ export function createApp() {
   api.use('/users', usersRouter);
   api.use('/roles', rolesRouter);
   api.use('/audit-logs', auditRouter);
+  api.use('/dashboard', dashboardRouter);
   api.use('/leads', leadsRouter);
+  api.use('/follow-ups', followUpsRouter);
+  api.use('/lead-sources', leadSourcesRouter);
   api.use('/customers', customersRouter);
   api.use('/quotations', quotationsRouter);
-  api.use('/invoices', invoicesRouter);
   api.use('/projects', projectsRouter);
-  api.use('/vendors', vendorsRouter);
+  api.use('/invoices', invoicesRouter);
+  api.use('/finance', financeRouter);
+  api.use('/payments', paymentsRouter);
   api.use('/inventory', inventoryRouter);
-  api.use('/finance/transactions', transactionsRouter);
-  api.use('/finance/journals', journalsRouter);
+  api.use('/vendors', vendorsRouter);
   api.use('/webhooks', webhooksRouter);
 
   app.use(env.API_PREFIX, api);

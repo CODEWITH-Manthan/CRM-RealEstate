@@ -15,6 +15,7 @@ export interface IProject extends Document {
   assignedUserIds: Types.ObjectId[];
   status: 'planned' | 'active' | 'on_hold' | 'completed' | 'cancelled';
   progressPercentage: number;
+  contractValuePaise: number;
   budgetTotalPaise: number;
   createdBy?: Types.ObjectId;
   updatedBy?: Types.ObjectId;
@@ -40,6 +41,8 @@ const projectSchema = new Schema<IProject>(
       default: 'planned',
     },
     progressPercentage: { type: Number, default: 0, min: 0, max: 100 },
+    // Quotation grand total at acceptance (incl. GST).
+    contractValuePaise: { type: Number, default: 0, validate: Number.isInteger, min: 0 },
     budgetTotalPaise: { type: Number, default: 0, validate: Number.isInteger, min: 0 },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
     updatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
