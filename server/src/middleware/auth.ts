@@ -124,6 +124,23 @@ export function requirePermission(module: ModuleCode, action: PermissionAction) 
   };
 }
 
+/** Passes when the user holds at least one of the listed permissions (contract "A or B" routes). */
+export function requireAnyPermission(options: Array<[ModuleCode, PermissionAction]>) {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      next(new AppError(401, ERROR_CODES.UNAUTHENTICATED, 'Authentication required.'));
+      return;
+    }
+    const user = req.user;
+    if (!options.some(([module, action]) => hasModulePermission(user, module, action))) {
+      const wanted = options.map(([module, action]) => `${module}.${action}`).join(' or ');
+      next(new AppError(403, ERROR_CODES.FORBIDDEN, `Missing permission: requires ${wanted}.`));
+      return;
+    }
+    next();
+  };
+}
+
 export function requireRoleTier(allowedTiers: RoleTier[]) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     if (!req.user) {
