@@ -5,7 +5,7 @@ import { asyncHandler } from '../../utils/asyncHandler';
 import { idParams } from '../../utils/listQuery';
 import { notImplemented } from '../../utils/notImplemented';
 import * as controller from './customers.controller';
-import { customerListQuery } from './customers.schemas';
+import { createCustomerBody, customerListQuery, updateCustomerBody } from './customers.schemas';
 
 /** `/customers` (API_CONTRACT §6). */
 export const customersRouter = Router();
@@ -13,11 +13,24 @@ customersRouter.use(authenticate);
 
 const canView = requirePermission('customers', 'view');
 const byId = validate({ params: idParams });
+const run = asyncHandler;
 
-customersRouter.get('/', canView, validate({ query: customerListQuery }), asyncHandler(controller.list));
-customersRouter.post('/', requirePermission('customers', 'create'), notImplemented('Create customer'));
-customersRouter.get('/:id', canView, byId, notImplemented('Customer detail'));
-customersRouter.patch('/:id', requirePermission('customers', 'edit'), byId, notImplemented('Update customer'));
+customersRouter.get('/', canView, validate({ query: customerListQuery }), run(controller.list));
+customersRouter.post(
+  '/',
+  requirePermission('customers', 'create'),
+  validate({ body: createCustomerBody }),
+  run(controller.create),
+);
+customersRouter.get('/:id', canView, byId, run(controller.detail));
+customersRouter.patch(
+  '/:id',
+  requirePermission('customers', 'edit'),
+  byId,
+  validate({ body: updateCustomerBody }),
+  run(controller.update),
+);
+// Needs issued invoices and receipts; built with the invoice step.
 customersRouter.get(
   '/:id/statement',
   canView,
@@ -25,4 +38,4 @@ customersRouter.get(
   byId,
   notImplemented('Customer statement'),
 );
-customersRouter.get('/:id/projects', canView, byId, notImplemented('Customer projects'));
+customersRouter.get('/:id/projects', canView, byId, run(controller.projects));

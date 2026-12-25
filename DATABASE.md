@@ -150,6 +150,7 @@ Fields:
 - Acquisition: `source`, `campaign`, `sourceReference`
 - Pipeline: `stage`, `lostReason`, `score`, `tags`
 - Ownership: `ownerId`, `departmentId`, `assignedAt`
+- Duplicate control: `phoneNormalized` (last 10 digits), unique — one lead per phone number. Apply to an existing database with `npm run db:indexes` (dry run), then `npm run db:indexes -- --apply`.
 - Follow-up: `nextFollowUpAt`, `lastContactedAt`
 - Conversion: `convertedAt`, `customerId`, `projectId`, `quotationId`
 - `notes`, `attachments[]`, `consent` snapshot
@@ -181,7 +182,9 @@ Recording access must be checked on every read/download request.
 ### 4.3 Customers and external parties
 
 #### `customers`
-Fields: `customerCode`, `name`, `phone`, `email`, `billingAddress`, `siteAddress`, `gstin`, `pan` (restricted), `contactPersons[]`, `sourceLeadId`, `status`, `notes`, `consentRecords[]`.
+Fields: `customerCode`, `name`, `phone`, `email`, `billingAddress`, `siteAddress`, `gstin`, `pan` (restricted), `contactPersons[]`, `sourceLeadId`, `status`, `notes`, `consentRecords[]`, `ownerId` and `departmentId` (data scope).
+
+Indexes: `sourceLeadId` unique when set (a lead converts into at most one customer); `{ownerId, createdAt}` and `{departmentId, createdAt}` for scoped lists.
 
 Store only identity information needed for business operations. Encrypt or tightly restrict sensitive identifiers.
 

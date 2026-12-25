@@ -251,6 +251,13 @@ Chart: the preview plots ₹ Lakhs, so plot `currentPaise / 1e7`.
 
 **Replaces:** `PREVIEW_LEADS`.
 
+**Rules (step B):**
+- `LeadSource` = `phone` | `whatsapp` | `instagram` | `website` | `facebook` | `walk_in` | `referral` | `partner` | `google_ads` | `property_portal`.
+- One lead per phone number (last 10 digits). A duplicate returns `409` with `errors: [{ field: 'phone', message: 'Duplicate of LD-0042' }]`.
+- A lead or customer outside the caller's data scope returns `404`, as if it did not exist.
+- Request bodies are strict: unknown fields return `400`.
+- Managers assign within their own department, to active users who can create or edit leads; roles with `ALL` scope can assign to anyone.
+
 | Method | Path | Permission | Tag |
 |---|---|---|---|
 | GET | `/leads` | `leads.view` (scope: own / department) | existing (list), prototype (filters + DTO) |
@@ -337,7 +344,7 @@ interface LeadDetail extends LeadListItem {
 { stage: LeadStage; lostReason?: string /* required when stage = 'lost' */; note?: string }
 ```
 
-Writes a `stage_change` activity, so stage history is kept. `booked` is normally set automatically when a quotation is accepted (§6).
+Writes a `stage_change` activity, so stage history is kept. `booked` cannot be set here (`409`): only accepting a quotation books a lead (§6). Moving a `lost` lead to another stage reopens it and clears `lostReason`.
 
 ### `POST /leads/:id/assign`
 

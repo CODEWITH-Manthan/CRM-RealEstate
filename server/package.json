@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed:access": "tsx src/seed/runSeedAccess.ts"
+    "seed:access": "tsx src/seed/runSeedAccess.ts",
+    "db:indexes": "tsx src/scripts/syncIndexes.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
