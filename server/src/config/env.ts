@@ -18,7 +18,18 @@ const envSchema = z.object({
   ACCESS_TOKEN_EXPIRES_IN: z.string().default('15m'),
   REFRESH_TOKEN_EXPIRES_IN: z.string().default('7d'),
   ENCRYPTION_KEY: z.string().optional(),
-  FRONTEND_URL: z.string().url().default('http://localhost:5173'),
+  // Comma-separated list of browser origins allowed to call the API (CORS). Never '*'.
+  FRONTEND_URL: blankAsUnset(
+    z
+      .string()
+      .default('http://localhost:5173')
+      .transform((value) => value.split(',').map((origin) => origin.trim()).filter(Boolean))
+      .pipe(z.array(z.url().refine((origin) => origin !== '*', 'must be a full origin, not *')).min(1)),
+  ),
+  // Number of reverse-proxy hops in front of the server (1 on Render). 0 = trust none.
+  TRUST_PROXY: blankAsUnset(z.coerce.number().int().min(0).max(5).default(0)),
+  // Built frontend (client/dist) to serve from this server, giving one URL for site and API.
+  CLIENT_DIST_DIR: blankAsUnset(z.string().optional()),
   // [PLACEHOLDER] Company GST registration used for CGST+SGST vs IGST and invoice snapshots.
   COMPANY_STATE_CODE: blankAsUnset(
     z.string().regex(/^\d{2}$/, 'must be a 2-digit GST state code').default('27'),
@@ -43,13 +54,25 @@ if (!parsed.success) {
   throw new Error(`Invalid environment configuration: ${issues}`);
 }
 
-if (parsed.data.NODE_ENV === 'production') {
+/** Staging and production are reachable from the internet. */
+export const isDeployed = (nodeEnv: string) => nodeEnv === 'staging' || nodeEnv === 'production';
+
+if (isDeployed(parsed.data.NODE_ENV)) {
+  // The dev-only defaults are public (they are in this file), so anyone could forge tokens with them.
   if (
     parsed.data.ACCESS_TOKEN_SECRET.startsWith('dev-only-') ||
-    parsed.data.REFRESH_TOKEN_SECRET.startsWith('dev-only-')
+    parsed.data.REFRESH_TOKEN_SECRET.startsWith('dev-only-') ||
+    parsed.data.ACCESS_TOKEN_SECRET.length < 32 ||
+    parsed.data.REFRESH_TOKEN_SECRET.length < 32 ||
+    parsed.data.ACCESS_TOKEN_SECRET === parsed.data.REFRESH_TOKEN_SECRET
   ) {
-    throw new Error('Production environment must define strong ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET.');
+    throw new Error(
+      'Staging and production must define distinct ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET of at least 32 characters.',
+    );
   }
+}
+
+if (parsed.data.NODE_ENV === 'production') {
   // Mock adapters are development-only (API_CONTRACT section 11).
   if (parsed.data.PAYMENT_PROVIDER === 'mock' || parsed.data.WHATSAPP_PROVIDER === 'mock') {
     throw new Error('Mock PAYMENT_PROVIDER / WHATSAPP_PROVIDER cannot be used when NODE_ENV=production.');

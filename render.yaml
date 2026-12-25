@@ -1,0 +1,33 @@
+# Render Blueprint: one web service that serves the React app and the API from one URL.
+# Create it in Render with New → Blueprint and pick this repository. See DEPLOY.md.
+services:
+  - type: web
+    name: buildcore-crm
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix server --include=dev && npm ci --prefix client --include=dev && npm run build
+    startCommand: node server/dist/server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Staging: reachable from the internet, demo users allowed, mocks allowed, strong secrets required.
+      - key: NODE_ENV
+        value: staging
+      # Render puts one proxy in front of the app; trust it so rate limits see real client IPs.
+      - key: TRUST_PROXY
+        value: "1"
+      # Built frontend served by the API server (relative to the repository root).
+      - key: CLIENT_DIST_DIR
+        value: client/dist
+      - key: COMPANY_STATE_CODE
+        value: "27"
+      # Render generates long random secrets; nobody needs to type them.
+      - key: ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      # Pasted by you in the Render dashboard (never committed): the MongoDB Atlas connection string.
+      - key: MONGODB_URI
+        sync: false

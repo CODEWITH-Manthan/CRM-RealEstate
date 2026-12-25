@@ -199,7 +199,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Workspace',
     items: [
       { label: 'Dashboard', to: '/dashboard', module: 'dashboard', icon: 'LayoutDashboard' },
-      { label: 'Leads & CRM', to: '/leads', module: 'leads', icon: 'UserSearch', badge: '14' },
+      { label: 'Leads & CRM', to: '/leads', module: 'leads', icon: 'UserSearch' },
       { label: 'Customers', to: '/customers', module: 'customers', icon: 'Users' },
       { label: 'Deals & Quotations', to: '/quotations', module: 'quotations', icon: 'FileText' },
       { label: 'Calendar & Follow-ups', to: '/calendar', module: 'calendar', icon: 'Calendar' },

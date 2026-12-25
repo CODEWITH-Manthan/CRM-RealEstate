@@ -1,9 +1,10 @@
 import { Lock, Eye } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../app/AuthContext';
 import type { PermLevel } from '../../lib/constants';
 
 export function RestrictedAccess({ moduleLabel }: { moduleLabel: string }) {
-  const { activeRole, setActiveRoleId } = useAuth();
+  const { activeRole } = useAuth();
   return (
     <div className="p-2xl">
       <div className="max-w-lg mx-auto bc-card p-2xl text-center flex flex-col items-center gap-md">
@@ -12,16 +13,12 @@ export function RestrictedAccess({ moduleLabel }: { moduleLabel: string }) {
         </span>
         <h2 className="font-headline text-headline-md text-on-surface">Restricted Module Access</h2>
         <p className="font-body text-body-sm text-on-surface-muted">
-          {activeRole.label} does not have access to <strong>{moduleLabel}</strong> under the BRD
+          {activeRole.label} does not have access to <strong>{moduleLabel}</strong> under the role
           permission matrix.
         </p>
-        <button
-          type="button"
-          onClick={() => setActiveRoleId('super_admin')}
-          className="bc-btn-primary px-lg py-sm"
-        >
-          Switch to Super Admin
-        </button>
+        <Link to="/dashboard" className="bc-btn-primary px-lg py-sm">
+          Back to dashboard
+        </Link>
       </div>
     </div>
   );

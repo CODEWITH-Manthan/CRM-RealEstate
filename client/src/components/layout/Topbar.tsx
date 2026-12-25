@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Bell, LogIn, Moon, Search, Sun } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Bell, LogOut, Moon, Search, Sun } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/AuthContext';
 import { useTheme } from '../../app/ThemeContext';
 import { statusBadgeClasses, type BadgeTone } from '../../lib/constants';
@@ -15,7 +15,8 @@ export function Topbar({
   moduleCode?: string;
 }) {
   const { theme, toggleTheme } = useTheme();
-  const { activeRole, getPermission } = useAuth();
+  const { activeRole, getPermission, signOut } = useAuth();
+  const navigate = useNavigate();
   const [notifOpen, setNotifOpen] = useState(false);
 
   const perm = moduleCode ? getPermission(moduleCode) : null;
@@ -98,14 +99,14 @@ export function Topbar({
           {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
         </button>
 
-        <Link
-          to="/sign-in"
-          title="Open Sign In screen"
+        <button
+          type="button"
+          onClick={() => void signOut().then(() => navigate('/sign-in', { replace: true }))}
           className="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded border border-outline text-on-surface-muted hover:text-on-surface font-body text-label-sm"
         >
-          <LogIn className="w-3.5 h-3.5" />
-          <span>Sign In</span>
-        </Link>
+          <LogOut className="w-3.5 h-3.5" />
+          <span>Sign out</span>
+        </button>
 
         <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-sm">
           {activeRole.initials}

@@ -48,3 +48,31 @@ export async function resolveAssignee(
   }
   return { id: String(target._id), departmentId: targetDepartment };
 }
+
+/**
+ * Users the actor may assign `module` records to (same rule as `resolveAssignee`): active users
+ * whose role can create or edit the module, limited to the actor's department unless they see ALL.
+ */
+export async function listAssignees(
+  actor: AuthenticatedUser,
+  module: ModuleCode,
+  actions: PermissionAction[],
+): Promise<Array<UserRef & { designation?: string }>> {
+  const roles = await Role.find({
+    isActive: true,
+    $or: [{ tier: ROLE_TIERS.SUPER_ADMIN }, { permissions: { $elemMatch: { module, actions: { $in: actions } } } }],
+  })
+    .select('_id')
+    .lean();
+  const actorSeesAll = actor.roleTier === ROLE_TIERS.SUPER_ADMIN || actor.dataScope === DATA_SCOPES.ALL;
+  const users = await User.find({
+    isActive: true,
+    roleId: { $in: roles.map((r) => r._id) },
+    ...(actorSeesAll ? {} : { departmentId: actor.departmentId ?? null }),
+  })
+    .select('name designation')
+    .sort({ name: 1 })
+    .limit(200)
+    .lean();
+  return users.map((u) => ({ id: String(u._id), name: u.name, designation: u.designation }));
+}

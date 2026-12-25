@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   BadgeIndianRupee,
   BarChart3,
@@ -7,6 +7,7 @@ import {
   Building2,
   Calendar,
   ChevronsUpDown,
+  LogOut,
   ClipboardCheck,
   FileText,
   Landmark,
@@ -22,7 +23,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '../../app/AuthContext';
-import { NAV_GROUPS, ROLE_PROFILES } from '../../lib/constants';
+import { NAV_GROUPS } from '../../lib/constants';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   LayoutDashboard,
@@ -49,7 +50,8 @@ export function Sidebar({
   collapsed: boolean;
   onToggleCollapse: () => void;
 }) {
-  const { activeRole, setActiveRoleId, canAccessModule } = useAuth();
+  const { activeRole, user, signOut, canAccessModule } = useAuth();
+  const navigate = useNavigate();
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
 
   return (
@@ -133,40 +135,25 @@ export function Sidebar({
         </nav>
       </div>
 
-      {/* Bottom Profile + Role Preview Switcher */}
+      {/* Bottom Profile + Sign out */}
       <div className="p-md border-t border-white/10 relative shrink-0">
         {roleMenuOpen && (
           <div className="absolute bottom-20 left-md right-md bg-surface-card border border-outline-strong rounded-md p-sm z-40 shadow-2xl max-h-80 overflow-y-auto text-on-surface">
             <div className="px-sm py-xs border-b border-outline mb-xs">
-              <div className="font-body text-label-sm uppercase text-primary">
-                Prototype Role Preview
-              </div>
-              <div className="font-body text-[11px] text-on-surface-muted">
-                Demo switcher — server enforces real RBAC
-              </div>
+              <div className="font-body text-label-lg text-on-surface truncate">{user?.email}</div>
+              <div className="font-body text-[11px] text-on-surface-muted">{activeRole.label}</div>
             </div>
-            <div className="flex flex-col gap-xs">
-              {ROLE_PROFILES.map((role) => (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveRoleId(role.id);
-                    setRoleMenuOpen(false);
-                  }}
-                  className={`w-full text-left px-sm py-xs rounded flex items-center justify-between text-body-sm ${
-                    role.id === activeRole.id
-                      ? 'bg-primary-container text-on-primary-container font-semibold'
-                      : 'text-on-surface hover:bg-surface-elevated'
-                  }`}
-                >
-                  <span className="truncate">{role.label}</span>
-                  <span className="font-mono text-[11px] text-on-surface-muted ml-sm">
-                    {role.initials}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setRoleMenuOpen(false);
+                void signOut().then(() => navigate('/sign-in', { replace: true }));
+              }}
+              className="w-full text-left px-sm py-xs rounded flex items-center gap-sm text-body-sm text-on-surface hover:bg-surface-elevated"
+            >
+              <LogOut className="w-4 h-4" />
+              Sign out
+            </button>
           </div>
         )}
 

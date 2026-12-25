@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { useAuth } from '../../app/AuthContext';
@@ -16,9 +17,21 @@ export function AppShell({
   children: ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);
-  const { getPermission } = useAuth();
+  const { status, getPermission } = useAuth();
+  const location = useLocation();
   const perm = moduleCode ? getPermission(moduleCode) : 'Full';
   const blocked = Boolean(moduleCode && perm === 'No Access');
+
+  if (status === 'loading') {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface text-on-surface-muted font-body text-body-sm">
+        Loading your workspace…
+      </div>
+    );
+  }
+  if (status === 'signed_out') {
+    return <Navigate to="/sign-in" replace state={{ from: location.pathname }} />;
+  }
 
   return (
     <div className="min-h-screen flex bg-surface text-on-surface">

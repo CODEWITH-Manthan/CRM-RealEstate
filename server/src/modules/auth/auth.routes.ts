@@ -7,7 +7,7 @@ import { AppError } from '../../utils/AppError';
 import { ERROR_CODES } from '../../utils/constants';
 import { authenticate } from '../../middleware/auth';
 import * as authService from './auth.service';
-import { env } from '../../config/env';
+import { env, isDeployed } from '../../config/env';
 
 export const authRouter = Router();
 
@@ -19,7 +19,8 @@ const loginSchema = z.object({
 const refreshCookieOptions = {
   httpOnly: true,
   sameSite: 'lax' as const,
-  secure: env.NODE_ENV === 'production',
+  // HTTPS-only once deployed. The site and API share one origin, so `lax` is enough.
+  secure: isDeployed(env.NODE_ENV),
   path: `${env.API_PREFIX}/auth`,
 };
 

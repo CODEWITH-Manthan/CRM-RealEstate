@@ -5,6 +5,7 @@ import { createApp } from '../src/app';
 import { env } from '../src/config/env';
 import { AuditLog, Customer, Invoice, Lead, LeadActivity, Project, User } from '../src/models';
 import { seedAccess } from '../src/seed/seedAccess';
+import { seedDemoCrm } from '../src/seed/seedDemoCrm';
 import { allocateNumber } from '../src/utils/numbering';
 import { DB_HOOK_TIMEOUT_MS, startMemoryDb, stopMemoryDb } from './helpers/memoryDb';
 
@@ -22,7 +23,7 @@ async function loginAs(key: string, email: string): Promise<void> {
 }
 
 const as = (key: string) => ({ Authorization: `Bearer ${tokens[key]}` });
-let phoneCounter = 9000000000;
+let phoneCounter = 9100000000; // distinct from the demo seed range (90000 000xx)
 const nextPhone = () => `+91 ${phoneCounter++}`;
 
 async function createLead(key: string, extra: Record<string, unknown> = {}) {
@@ -331,5 +332,30 @@ describe('customers', () => {
     const ok = await request(app).patch(url).set(as('admin_sales')).send({ gstin: '27abcde1234f1z5' });
     expect(ok.status).toBe(200);
     expect(ok.body.data.gstin).toBe('27ABCDE1234F1Z5');
+  });
+});
+
+describe('GET /leads/assignees', () => {
+  it('lists only same-department lead users for a manager; forbids executives', async () => {
+    expect((await request(app).get(`${api}/leads/assignees`).set(as('sales_exec'))).status).toBe(403);
+    const res = await request(app).get(`${api}/leads/assignees`).set(as('sales_mgr'));
+    expect(res.status).toBe(200);
+    const ids = res.body.data.map((u: { id: string }) => u.id);
+    expect(ids).toContain(userIds.sales_exec2);
+    expect(ids).not.toContain(userIds.accountant);
+  });
+});
+
+describe('seedDemoCrm', () => {
+  it('creates tagged demo leads once, then skips them', async () => {
+    const first = await seedDemoCrm({ nodeEnv: 'test' });
+    expect(first.leads.created).toBe(15);
+    expect(first.customers).toBe(3);
+    expect(await Lead.countDocuments({ tags: 'demo' })).toBe(15);
+
+    const second = await seedDemoCrm({ nodeEnv: 'test' });
+    expect(second.leads).toEqual({ created: 0, skipped: 15 });
+    expect(await Lead.countDocuments({ tags: 'demo' })).toBe(15);
+    await expect(seedDemoCrm({ nodeEnv: 'production' })).rejects.toThrow(/production/);
   });
 });

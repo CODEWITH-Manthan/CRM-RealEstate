@@ -15,7 +15,8 @@
     "test:server": "npm --prefix server test",
     "test": "npm run test:server",
     "seed:access": "npm --prefix server run seed:access",
-    "db:indexes": "npm --prefix server run db:indexes --"
+    "db:indexes": "npm --prefix server run db:indexes --",
+    "seed:demo": "npm --prefix server run seed:demo"
   },
   "engines": {
     "node": ">=20.0.0"

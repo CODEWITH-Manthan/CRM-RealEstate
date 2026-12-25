@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -28,8 +30,20 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  // Behind Render's proxy: use the client's real IP for rate limits and audit logs.
+  app.set('trust proxy', env.TRUST_PROXY);
   app.use(requestIdMiddleware);
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          // The frontend loads its fonts from Google Fonts (client/index.html).
+          'style-src': ["'self'", 'https://fonts.googleapis.com'],
+          'font-src': ["'self'", 'https://fonts.gstatic.com'],
+        },
+      },
+    }),
+  );
   app.use(
     cors({
       origin: env.FRONTEND_URL,
@@ -75,6 +89,14 @@ export function createApp() {
   api.use('/webhooks', webhooksRouter);
 
   app.use(env.API_PREFIX, api);
+  app.use(env.API_PREFIX, notFoundHandler);
+
+  // Serve the built React app; unknown non-API paths return index.html for client-side routing.
+  const clientDir = env.CLIENT_DIST_DIR ? path.resolve(env.CLIENT_DIST_DIR) : undefined;
+  if (clientDir && fs.existsSync(path.join(clientDir, 'index.html'))) {
+    app.use(express.static(clientDir, { index: false, maxAge: '1h' }));
+    app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(clientDir, 'index.html')));
+  }
   app.use(notFoundHandler);
   app.use(errorHandler);
 

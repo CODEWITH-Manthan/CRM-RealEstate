@@ -66,13 +66,20 @@ export function PageHeader({
   );
 }
 
-export function PreviewBanner({ note }: { note?: string }) {
+/**
+ * Shown on modules whose backend is not built yet. The page shows sample data only: nothing on it is
+ * saved, and its figures are not real business records.
+ */
+export function PreviewBanner(_props: { note?: string }) {
   return (
-    <div className="px-md py-xs rounded border border-outline bg-surface-elevated text-on-surface-muted font-body text-label-sm flex items-center gap-sm">
+    <div
+      role="note"
+      className="px-md py-sm rounded border border-warning/50 bg-warning-container text-on-warning-container font-body text-body-sm flex items-center gap-sm"
+    >
       <span className="w-2 h-2 rounded-full bg-warning shrink-0" />
       <span>
-        {note ??
-          'Preview mode: displaying Stitch sample layout data. Connect MongoDB & Express API (/api/v1) for live authorized records.'}
+        <strong>Preview — sample data.</strong> This module is not connected to the backend yet, so the figures are
+        examples and buttons here do not save anything. Live modules: Leads, Calendar, Customers, Roles &amp; Permissions.
       </span>
     </div>
   );

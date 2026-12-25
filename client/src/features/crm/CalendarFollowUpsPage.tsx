@@ -1,274 +1,334 @@
-import { useState } from 'react';
-import { CalendarDays, CheckCircle2, Clock, List, MapPin, Plus, X } from 'lucide-react';
-import { KpiCard, PageHeader, PreviewBanner, StatusBadge } from '../../components/common/ui';
-import { PREVIEW_FOLLOW_UPS, type PreviewFollowUp } from '../../lib/previewModulesData';
-import type { BadgeTone } from '../../lib/constants';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock, List, MapPin, Plus } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import { useAuth } from '../../app/AuthContext';
+import { Field, FormActions, FormError, LiveBanner, Modal, Pagination, TableState } from '../../components/common/forms';
+import { KpiCard, PageHeader, StatusBadge } from '../../components/common/ui';
+import { errorText } from '../../lib/api';
+import {
+  crmApi,
+  FOLLOW_UP_LABELS,
+  FOLLOW_UP_STATUS_LABELS,
+  followUpTone,
+  formatDateTime,
+  localInputToIso,
+  type FollowUp,
+  type FollowUpStatus,
+  type FollowUpType,
+} from '../../lib/crm';
+import { LeadDetailModal } from './LeadDetailModal';
 
-const DAYS: Array<PreviewFollowUp['daySlot']> = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_MS = 24 * 3600 * 1000;
 
-function followUpTone(status: PreviewFollowUp['status']): BadgeTone {
-  if (status === 'Overdue') return 'danger';
-  if (status === 'Due Today') return 'warning';
-  if (status === 'Completed') return 'success';
-  return 'primary';
+/** Monday 00:00 (local time) of the week containing `date`. */
+function startOfWeek(date: Date): Date {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
 }
 
-export function CalendarFollowUpsPage() {
-  const [items, setItems] = useState<PreviewFollowUp[]>(PREVIEW_FOLLOW_UPS);
-  const [view, setView] = useState<'list' | 'week'>('list');
-  const [typeFilter, setTypeFilter] = useState('All Types');
-  const [statusFilter, setStatusFilter] = useState('All Statuses');
-  const [query, setQuery] = useState('');
-  const [modalOpen, setModalOpen] = useState(false);
-  const [newLead, setNewLead] = useState('');
-  const [newType, setNewType] = useState<PreviewFollowUp['type']>('Follow-up Call');
-  const [newDay, setNewDay] = useState<PreviewFollowUp['daySlot']>('Fri');
-  const [newNote, setNewNote] = useState('');
+const dayLabel = (d: Date) => new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: '2-digit', month: 'short' }).format(d);
+const timeLabel = (iso: string) =>
+  new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date(iso));
 
-  const filtered = items.filter((item) => {
-    const matchType = typeFilter === 'All Types' || item.type === typeFilter;
-    const matchStatus = statusFilter === 'All Statuses' || item.status === statusFilter;
-    const matchQ =
-      item.leadName.toLowerCase().includes(query.toLowerCase()) ||
-      item.leadId.toLowerCase().includes(query.toLowerCase()) ||
-      item.owner.toLowerCase().includes(query.toLowerCase());
-    return matchType && matchStatus && matchQ;
+export function CalendarFollowUpsPage() {
+  const { canEdit } = useAuth();
+  const [view, setView] = useState<'list' | 'week'>('list');
+  const [status, setStatus] = useState<'' | FollowUpStatus>('');
+  const [page, setPage] = useState(1);
+  const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [scheduling, setScheduling] = useState(false);
+  const [completing, setCompleting] = useState<FollowUp | null>(null);
+  const [openLeadId, setOpenLeadId] = useState<string | null>(null);
+
+  // KPI counts: one small request per status, reading only the total.
+  const KPI_STATUSES: FollowUpStatus[] = ['due_today', 'overdue', 'scheduled', 'completed'];
+  const counts = useQueries({
+    queries: KPI_STATUSES.map((s) => ({
+      queryKey: ['follow-ups', 'count', s],
+      queryFn: () => crmApi.listFollowUps({ status: s, limit: 1 }),
+    })),
+  });
+  const total = (s: FollowUpStatus) => {
+    const q = counts[KPI_STATUSES.indexOf(s)]!;
+    return q.isLoading ? '…' : q.isError ? '—' : String(q.data?.meta.total ?? 0);
+  };
+
+  const queue = useQuery({
+    queryKey: ['follow-ups', 'queue', status, page],
+    queryFn: () => crmApi.listFollowUps({ status: status || undefined, page, limit: 20 }),
+    enabled: view === 'list',
   });
 
-  const dueTodayCount = items.filter((i) => i.status === 'Due Today').length;
-  const overdueCount = items.filter((i) => i.status === 'Overdue').length;
-  const siteVisitCount = items.filter((i) => i.type === 'Site Visit' && i.status !== 'Completed').length;
-  const completedCount = items.filter((i) => i.status === 'Completed').length;
+  const weekEnd = new Date(weekStart.getTime() + 7 * DAY_MS);
+  const week = useQuery({
+    queryKey: ['follow-ups', 'week', weekStart.toISOString()],
+    queryFn: () => crmApi.listFollowUps({ from: weekStart.toISOString(), to: weekEnd.toISOString(), limit: 100 }),
+    enabled: view === 'week',
+  });
+  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => new Date(weekStart.getTime() + i * DAY_MS)), [weekStart]);
 
-  const toggleComplete = (id: string) => {
-    setItems((prev) =>
-      prev.map((i) =>
-        i.id === id ? { ...i, status: i.status === 'Completed' ? 'Scheduled' : 'Completed' } : i,
-      ),
-    );
-  };
-
-  const handleAdd = () => {
-    if (!newLead.trim()) return;
-    setItems((prev) => [
-      {
-        id: `FU-${310 + prev.length}`,
-        leadId: 'LD-NEW',
-        leadName: newLead.trim(),
-        type: newType,
-        dueDate: '25 Dec 2026',
-        dueTime: '11:30 AM',
-        daySlot: newDay,
-        owner: 'Current User',
-        status: 'Scheduled',
-        note: newNote.trim() || 'Scheduled from Calendar & Follow-ups preview.',
-      },
-      ...prev,
-    ]);
-    setNewLead('');
-    setNewNote('');
-    setModalOpen(false);
-  };
+  const editable = canEdit('leads');
 
   return (
     <>
-      <PreviewBanner note="Preview mode: follow-ups and site visits are stored locally for UI review. Connect /api/v1/follow-ups for live executive queues & reminders." />
+      <LiveBanner text="Live data: follow-ups and site visits from the BuildCore API. Times are shown in IST." />
       <PageHeader
         title="Calendar & Follow-ups"
-        subtitle="Manage site visits, executive daily follow-up queues, WhatsApp reminders, and quotation expiry alerts"
+        subtitle="Site visits, follow-up calls and WhatsApp reminders for your leads"
         actions={
           <>
             <div className="flex items-center bg-surface-card border border-outline rounded p-xs gap-xs">
-              <button
-                type="button"
-                onClick={() => setView('list')}
-                className={`px-md py-xs rounded font-body text-label-sm inline-flex items-center gap-xs ${
-                  view === 'list'
-                    ? 'bg-primary-container text-on-primary-container'
-                    : 'text-on-surface-muted hover:text-on-surface'
-                }`}
-              >
-                <List className="w-4 h-4" /> Queue
-              </button>
-              <button
-                type="button"
-                onClick={() => setView('week')}
-                className={`px-md py-xs rounded font-body text-label-sm inline-flex items-center gap-xs ${
-                  view === 'week'
-                    ? 'bg-primary-container text-on-primary-container'
-                    : 'text-on-surface-muted hover:text-on-surface'
-                }`}
-              >
-                <CalendarDays className="w-4 h-4" /> Week View
-              </button>
+              {(['list', 'week'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setView(v)}
+                  aria-pressed={view === v}
+                  className={`px-md py-xs rounded font-body text-label-sm inline-flex items-center gap-xs ${
+                    view === v ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-muted hover:text-on-surface'
+                  }`}
+                >
+                  {v === 'list' ? <List className="w-4 h-4" /> : <CalendarDays className="w-4 h-4" />}
+                  {v === 'list' ? 'Queue' : 'Week view'}
+                </button>
+              ))}
             </div>
-            <button type="button" onClick={() => setModalOpen(true)} className="bc-btn-primary">
-              <Plus className="w-4 h-4" /> Schedule Follow-up
-            </button>
+            {editable && (
+              <button type="button" onClick={() => setScheduling(true)} className="bc-btn-primary">
+                <Plus className="w-4 h-4" /> Schedule follow-up
+              </button>
+            )}
           </>
         }
       />
 
       <section className="grid grid-cols-1 md:grid-cols-4 gap-lg">
-        <KpiCard label="Due Today" value={String(dueTodayCount)} tone="warning" icon={<Clock className="w-4 h-4" />} />
-        <KpiCard label="Overdue Alerts" value={String(overdueCount)} tone="danger" icon={<Clock className="w-4 h-4" />} />
-        <KpiCard label="Upcoming Site Visits" value={String(siteVisitCount)} tone="primary" icon={<MapPin className="w-4 h-4" />} />
-        <KpiCard label="Completed This Week" value={String(completedCount)} tone="success" icon={<CheckCircle2 className="w-4 h-4" />} />
+        <KpiCard label="Due today" value={total('due_today')} tone="warning" icon={<Clock className="w-4 h-4" />} />
+        <KpiCard label="Overdue" value={total('overdue')} tone="danger" icon={<Clock className="w-4 h-4" />} />
+        <KpiCard label="Upcoming" value={total('scheduled')} tone="primary" icon={<MapPin className="w-4 h-4" />} />
+        <KpiCard label="Completed" value={total('completed')} tone="success" icon={<CheckCircle2 className="w-4 h-4" />} />
       </section>
 
-      <div className="bc-card p-md flex flex-wrap items-center gap-md">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search lead, ID, or owner..."
-          className="bc-input w-64"
-        />
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="bc-input">
-          <option>All Types</option>
-          <option>Follow-up Call</option>
-          <option>Site Visit</option>
-          <option>WhatsApp Template</option>
-          <option>Quotation Expiry</option>
-        </select>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bc-input">
-          <option>All Statuses</option>
-          <option>Overdue</option>
-          <option>Due Today</option>
-          <option>Scheduled</option>
-          <option>Completed</option>
-        </select>
-      </div>
-
       {view === 'list' ? (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
-          <section className="xl:col-span-8 bc-card overflow-hidden">
-            <div className="p-lg border-b border-outline flex items-center justify-between">
-              <h2 className="font-headline text-headline-md text-on-surface">Follow-up Queue</h2>
-              <span className="font-body text-label-sm text-on-surface-muted">{filtered.length} activities</span>
-            </div>
-            <div className="divide-y divide-outline">
-              {filtered.map((item) => (
-                <div key={item.id} className="p-lg flex flex-wrap items-start justify-between gap-md hover:bg-surface-elevated transition-colors">
-                  <div className="flex items-start gap-md min-w-0 flex-1">
-                    <input
-                      type="checkbox"
-                      checked={item.status === 'Completed'}
-                      onChange={() => toggleComplete(item.id)}
-                      aria-label={`Mark ${item.leadName} completed`}
-                      className="mt-1 rounded border-outline-strong text-primary focus:ring-primary"
-                    />
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-sm">
-                        <span className="font-mono text-mono-sm text-primary">{item.leadId}</span>
-                        <span className={`font-title text-title-md ${item.status === 'Completed' ? 'line-through text-on-surface-muted' : 'text-on-surface'}`}>
-                          {item.leadName}
-                        </span>
-                        <StatusBadge label={item.type} tone="neutral" />
-                      </div>
-                      <p className="font-body text-body-sm text-on-surface-muted mt-xs">{item.note}</p>
-                      <div className="font-body text-[12px] text-on-surface-muted mt-xs tabular-nums">
-                        {item.dueDate} at {item.dueTime} • Owner: {item.owner}
-                      </div>
-                    </div>
-                  </div>
-                  <StatusBadge label={item.status} tone={followUpTone(item.status)} />
-                </div>
+        <>
+          <div className="bc-card p-md flex flex-wrap items-center gap-md">
+            <select
+              className="bc-input"
+              value={status}
+              aria-label="Filter by status"
+              onChange={(e) => {
+                setStatus(e.target.value as '' | FollowUpStatus);
+                setPage(1);
+              }}
+            >
+              <option value="">All statuses</option>
+              {(Object.keys(FOLLOW_UP_STATUS_LABELS) as FollowUpStatus[]).map((s) => (
+                <option key={s} value={s}>{FOLLOW_UP_STATUS_LABELS[s]}</option>
               ))}
+            </select>
+          </div>
+          <section className="bc-card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-surface-elevated border-b border-outline font-body text-label-sm uppercase text-on-surface-muted">
+                    <th className="px-lg py-md">Due</th>
+                    <th className="px-lg py-md">Lead</th>
+                    <th className="px-lg py-md">Type</th>
+                    <th className="px-lg py-md">Owner</th>
+                    <th className="px-lg py-md">Note</th>
+                    <th className="px-lg py-md">Status</th>
+                    <th className="px-lg py-md" />
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline font-body text-body-sm">
+                  <TableState
+                    colSpan={7}
+                    loading={queue.isLoading}
+                    error={queue.isError ? errorText(queue.error) : null}
+                    empty={(queue.data?.items.length ?? 0) === 0}
+                    emptyText="No follow-ups here. Schedule one from a lead."
+                    onRetry={() => void queue.refetch()}
+                  />
+                  {queue.data?.items.map((f) => (
+                    <tr key={f.id} className="hover:bg-surface-elevated">
+                      <td className="px-lg py-md tabular-nums">{formatDateTime(f.dueAt)}</td>
+                      <td className="px-lg py-md">
+                        <button type="button" className="text-left" onClick={() => setOpenLeadId(f.leadId)}>
+                          <span className="font-mono text-mono-sm text-primary">{f.leadCode}</span>{' '}
+                          <span className="font-semibold text-on-surface">{f.leadName}</span>
+                        </button>
+                      </td>
+                      <td className="px-lg py-md">{FOLLOW_UP_LABELS[f.type]}</td>
+                      <td className="px-lg py-md">{f.owner?.name ?? '—'}</td>
+                      <td className="px-lg py-md text-on-surface-muted max-w-xs truncate">{f.note ?? '—'}</td>
+                      <td className="px-lg py-md">
+                        <StatusBadge label={FOLLOW_UP_STATUS_LABELS[f.status]} tone={followUpTone(f.status)} />
+                      </td>
+                      <td className="px-lg py-md text-right">
+                        {editable && f.status !== 'completed' && (
+                          <button type="button" className="bc-btn-secondary" onClick={() => setCompleting(f)}>
+                            Mark done
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <Pagination meta={queue.data?.meta} onPage={setPage} />
           </section>
-
-          <aside className="xl:col-span-4 bc-card p-xl flex flex-col gap-md">
-            <h2 className="font-headline text-headline-md text-on-surface">Upcoming Site Visits</h2>
-            <div className="flex flex-col gap-sm">
-              {items
-                .filter((i) => i.type === 'Site Visit')
-                .map((visit) => (
-                  <div key={visit.id} className="p-md rounded bg-surface-elevated border border-outline flex flex-col gap-xs">
-                    <div className="flex items-center justify-between gap-sm">
-                      <span className="font-body text-label-lg text-on-surface">{visit.leadName}</span>
-                      <StatusBadge label={visit.status} tone={followUpTone(visit.status)} />
-                    </div>
-                    <div className="font-body text-[12px] text-on-surface-muted tabular-nums">
-                      {visit.dueDate} • {visit.dueTime}
-                    </div>
-                    <p className="font-body text-body-sm text-on-surface-muted">{visit.note}</p>
-                  </div>
-                ))}
-            </div>
-          </aside>
-        </div>
+        </>
       ) : (
-        <section className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-md">
-          {DAYS.map((day) => {
-            const dayItems = filtered.filter((i) => i.daySlot === day);
-            return (
-              <div key={day} className="bc-card p-md flex flex-col gap-sm min-h-[260px]">
-                <div className="flex items-center justify-between border-b border-outline pb-sm">
-                  <span className="font-title text-title-md text-on-surface">{day}</span>
-                  <span className="font-mono text-mono-sm text-on-surface-muted">{dayItems.length}</span>
+        <section className="bc-card p-md flex flex-col gap-md">
+          <div className="flex items-center justify-between">
+            <button type="button" className="bc-btn-secondary" onClick={() => setWeekStart(new Date(weekStart.getTime() - 7 * DAY_MS))}>
+              <ChevronLeft className="w-4 h-4" /> Previous
+            </button>
+            <span className="font-title text-title-md text-on-surface">
+              {dayLabel(days[0]!)} – {dayLabel(days[6]!)}
+            </span>
+            <button type="button" className="bc-btn-secondary" onClick={() => setWeekStart(new Date(weekStart.getTime() + 7 * DAY_MS))}>
+              Next <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+          {week.isError && <FormError message={errorText(week.error)} />}
+          <div className="grid grid-cols-1 md:grid-cols-7 gap-sm">
+            {days.map((day) => {
+              const next = new Date(day.getTime() + DAY_MS);
+              const items = (week.data?.items ?? []).filter((f) => {
+                const due = new Date(f.dueAt);
+                return due >= day && due < next;
+              });
+              return (
+                <div key={day.toISOString()} className="rounded border border-outline p-sm flex flex-col gap-xs min-h-32">
+                  <div className="font-body text-label-sm uppercase text-on-surface-muted">{dayLabel(day)}</div>
+                  {week.isLoading ? (
+                    <span className="text-body-sm text-on-surface-muted">…</span>
+                  ) : (
+                    items.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setOpenLeadId(f.leadId)}
+                        className="text-left rounded bg-surface-elevated border border-outline p-xs flex flex-col hover:border-primary"
+                      >
+                        <span className="font-mono text-[11px] text-primary">{timeLabel(f.dueAt)} · {f.leadCode}</span>
+                        <span className="font-body text-label-sm text-on-surface truncate">{f.leadName}</span>
+                        <span className="font-body text-[11px] text-on-surface-muted">{FOLLOW_UP_LABELS[f.type]}</span>
+                        <StatusBadge label={FOLLOW_UP_STATUS_LABELS[f.status]} tone={followUpTone(f.status)} />
+                      </button>
+                    ))
+                  )}
                 </div>
-                {dayItems.length === 0 ? (
-                  <p className="font-body text-[12px] text-on-surface-muted py-lg text-center">No events</p>
-                ) : (
-                  dayItems.map((i) => (
-                    <div key={i.id} className="p-sm rounded bg-surface-elevated border border-outline flex flex-col gap-xs">
-                      <div className="flex items-center justify-between gap-xs">
-                        <span className="font-mono text-[11px] text-primary tabular-nums">{i.dueTime}</span>
-                        <StatusBadge label={i.status} tone={followUpTone(i.status)} />
-                      </div>
-                      <div className="font-body text-label-sm text-on-surface">{i.leadName}</div>
-                      <div className="font-body text-[11px] text-on-surface-muted">{i.type}</div>
-                    </div>
-                  ))
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </section>
       )}
 
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-lg">
-          <div className="w-full max-w-md bc-card p-xl flex flex-col gap-md shadow-2xl">
-            <div className="flex items-center justify-between border-b border-outline pb-sm">
-              <h3 className="font-headline text-headline-md text-on-surface">Schedule Follow-up</h3>
-              <button type="button" onClick={() => setModalOpen(false)} aria-label="Close">
-                <X className="w-4 h-4 text-on-surface-muted" />
-              </button>
-            </div>
-            <label className="flex flex-col gap-xs">
-              <span className="font-body text-label-lg">Lead / Customer Name</span>
-              <input value={newLead} onChange={(e) => setNewLead(e.target.value)} placeholder="e.g. Rajeshwari Infra" className="bc-input" />
-            </label>
-            <div className="grid grid-cols-2 gap-md">
-              <label className="flex flex-col gap-xs">
-                <span className="font-body text-label-lg">Activity Type</span>
-                <select value={newType} onChange={(e) => setNewType(e.target.value as PreviewFollowUp['type'])} className="bc-input">
-                  <option>Follow-up Call</option>
-                  <option>Site Visit</option>
-                  <option>WhatsApp Template</option>
-                  <option>Quotation Expiry</option>
-                </select>
-              </label>
-              <label className="flex flex-col gap-xs">
-                <span className="font-body text-label-lg">Day</span>
-                <select value={newDay} onChange={(e) => setNewDay(e.target.value as PreviewFollowUp['daySlot'])} className="bc-input">
-                  {DAYS.map((d) => <option key={d}>{d}</option>)}
-                </select>
-              </label>
-            </div>
-            <label className="flex flex-col gap-xs">
-              <span className="font-body text-label-lg">Notes</span>
-              <textarea value={newNote} onChange={(e) => setNewNote(e.target.value)} rows={2} placeholder="Call objective or site address..." className="bc-input" />
-            </label>
-            <div className="flex justify-end gap-sm pt-sm border-t border-outline">
-              <button type="button" onClick={() => setModalOpen(false)} className="bc-btn-secondary">Cancel</button>
-              <button type="button" onClick={handleAdd} className="bc-btn-primary">Save</button>
-            </div>
-          </div>
-        </div>
-      )}
+      {scheduling && <ScheduleModal onClose={() => setScheduling(false)} />}
+      {completing && <CompleteModal followUp={completing} onClose={() => setCompleting(null)} />}
+      {openLeadId && <LeadDetailModal leadId={openLeadId} onClose={() => setOpenLeadId(null)} />}
     </>
+  );
+}
+
+function ScheduleModal({ onClose }: { onClose: () => void }) {
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState('');
+  const [leadId, setLeadId] = useState('');
+  const [type, setType] = useState<FollowUpType>('follow_up_call');
+  const [dueAt, setDueAt] = useState('');
+  const [note, setNote] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const leads = useQuery({ queryKey: ['leads', 'picker', search], queryFn: () => crmApi.listLeads({ search, limit: 20 }) });
+
+  const m = useMutation({
+    mutationFn: () => crmApi.scheduleFollowUp(leadId, { type, dueAt: localInputToIso(dueAt), note: note.trim() || undefined }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['follow-ups'] });
+      void queryClient.invalidateQueries({ queryKey: ['leads'] });
+      onClose();
+    },
+    onError: (err) => setError(errorText(err)),
+  });
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!leadId || !dueAt) return setError('Choose a lead and a date and time.');
+    setError(null);
+    m.mutate();
+  };
+
+  return (
+    <Modal title="Schedule follow-up" onClose={onClose}>
+      <form onSubmit={submit} className="flex flex-col gap-md">
+        <FormError message={error} />
+        <Field label="Find lead">
+          <input className="bc-input" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, phone or code" />
+        </Field>
+        <Field label="Lead" required>
+          <select className="bc-input" value={leadId} onChange={(e) => setLeadId(e.target.value)}>
+            <option value="">{leads.isLoading ? 'Loading…' : 'Choose a lead'}</option>
+            {leads.data?.items.map((l) => (
+              <option key={l.id} value={l.id}>{l.leadCode} · {l.name}</option>
+            ))}
+          </select>
+        </Field>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <Field label="Type">
+            <select className="bc-input" value={type} onChange={(e) => setType(e.target.value as FollowUpType)}>
+              {(Object.keys(FOLLOW_UP_LABELS) as FollowUpType[]).map((t) => (
+                <option key={t} value={t}>{FOLLOW_UP_LABELS[t]}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Due" required>
+            <input className="bc-input" type="datetime-local" value={dueAt} onChange={(e) => setDueAt(e.target.value)} />
+          </Field>
+        </div>
+        <Field label="Note">
+          <input className="bc-input" value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} />
+        </Field>
+        <FormActions onCancel={onClose} busy={m.isPending} submitLabel="Schedule" />
+      </form>
+    </Modal>
+  );
+}
+
+function CompleteModal({ followUp, onClose }: { followUp: FollowUp; onClose: () => void }) {
+  const queryClient = useQueryClient();
+  const [outcome, setOutcome] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const m = useMutation({
+    mutationFn: () => crmApi.completeFollowUp(followUp.id, outcome.trim() || undefined),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['follow-ups'] });
+      void queryClient.invalidateQueries({ queryKey: ['leads'] });
+      void queryClient.invalidateQueries({ queryKey: ['lead', followUp.leadId] });
+      onClose();
+    },
+    onError: (err) => setError(errorText(err)),
+  });
+  return (
+    <Modal title={`Complete: ${FOLLOW_UP_LABELS[followUp.type]} · ${followUp.leadName}`} onClose={onClose}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          m.mutate();
+        }}
+        className="flex flex-col gap-md"
+      >
+        <FormError message={error} />
+        <Field label="Outcome">
+          <input className="bc-input" value={outcome} onChange={(e) => setOutcome(e.target.value)} maxLength={500} placeholder="Client confirmed site visit on Saturday" />
+        </Field>
+        <FormActions onCancel={onClose} busy={m.isPending} submitLabel="Mark done" />
+      </form>
+    </Modal>
   );
 }

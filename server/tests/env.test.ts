@@ -9,6 +9,8 @@ const KEYS = [
   'WHATSAPP_PROVIDER',
   'COMPANY_STATE_CODE',
   'COMPANY_GSTIN',
+  'FRONTEND_URL',
+  'TRUST_PROXY',
 ] as const;
 const original = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
 
@@ -17,13 +19,15 @@ async function loadEnv(overrides: Partial<Record<(typeof KEYS)[number], string>>
   vi.resetModules();
   const values = {
     NODE_ENV: 'development',
-    ACCESS_TOKEN_SECRET: 'test-access-secret-0123456789',
-    REFRESH_TOKEN_SECRET: 'test-refresh-secret-0123456789',
+    ACCESS_TOKEN_SECRET: 'test-access-secret-0123456789-abcdefgh',
+    REFRESH_TOKEN_SECRET: 'test-refresh-secret-0123456789-abcdefgh',
     PAYMENT_PROVIDER: '',
     PAYMENT_WEBHOOK_SECRET: '',
     WHATSAPP_PROVIDER: '',
     COMPANY_STATE_CODE: '',
     COMPANY_GSTIN: '',
+    FRONTEND_URL: '',
+    TRUST_PROXY: '',
     ...overrides,
   };
   for (const k of KEYS) process.env[k] = values[k];
@@ -62,5 +66,30 @@ describe('env configuration', () => {
     await expect(loadEnv({ COMPANY_STATE_CODE: '27', COMPANY_GSTIN: '29ABCDE1234F1Z5' })).rejects.toThrow(
       /COMPANY_GSTIN/,
     );
+  });
+
+  it('requires strong, distinct token secrets in staging (publicly reachable)', async () => {
+    await expect(
+      loadEnv({ NODE_ENV: 'staging', ACCESS_TOKEN_SECRET: 'dev-only-access-secret-change-in-production' }),
+    ).rejects.toThrow(/at least 32 characters/);
+    await expect(loadEnv({ NODE_ENV: 'staging', ACCESS_TOKEN_SECRET: 'short-but-sixteen+' })).rejects.toThrow(
+      /at least 32 characters/,
+    );
+    const same = 'the-same-secret-for-both-tokens-0123456789';
+    await expect(
+      loadEnv({ NODE_ENV: 'staging', ACCESS_TOKEN_SECRET: same, REFRESH_TOKEN_SECRET: same }),
+    ).rejects.toThrow(/distinct/);
+    await expect(loadEnv({ NODE_ENV: 'staging' })).resolves.toMatchObject({ NODE_ENV: 'staging' });
+  });
+
+  it('parses FRONTEND_URL as a list of origins and rejects *', async () => {
+    const env = await loadEnv({ FRONTEND_URL: 'https://a.example.com, http://localhost:5173' });
+    expect(env.FRONTEND_URL).toEqual(['https://a.example.com', 'http://localhost:5173']);
+    await expect(loadEnv({ FRONTEND_URL: '*' })).rejects.toThrow(/FRONTEND_URL/);
+  });
+
+  it('defaults TRUST_PROXY to 0 and accepts 1', async () => {
+    expect((await loadEnv({})).TRUST_PROXY).toBe(0);
+    expect((await loadEnv({ TRUST_PROXY: '1' })).TRUST_PROXY).toBe(1);
   });
 });

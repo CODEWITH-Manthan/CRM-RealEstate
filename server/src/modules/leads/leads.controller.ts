@@ -16,12 +16,17 @@ import type {
   UpdateLeadBody,
 } from './leads.schemas';
 import * as leads from './leads.service';
+import { listAssignees } from '../users/userLookup';
 
 const id = (req: Request) => req.params.id as string;
 
 export async function list(req: Request, res: Response): Promise<void> {
   const { items, meta } = await leads.listLeads(req.user!, validatedQuery<LeadListQuery>(req));
   sendSuccess(res, items, 'Leads fetched', 200, meta);
+}
+
+export async function assignees(req: Request, res: Response): Promise<void> {
+  sendSuccess(res, await listAssignees(req.user!, 'leads', ['create', 'edit']), 'Assignable users fetched');
 }
 
 export async function create(req: Request, res: Response): Promise<void> {

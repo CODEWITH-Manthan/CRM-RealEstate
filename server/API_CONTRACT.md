@@ -266,6 +266,7 @@ Chart: the preview plots ₹ Lakhs, so plot `currentPaise / 1e7`.
 | PATCH | `/leads/:id` | `leads.edit` | prototype |
 | PATCH | `/leads/:id/stage` | `leads.edit` | prototype |
 | POST | `/leads/:id/assign` | `leads.approve` (managers) | prototype |
+| GET | `/leads/assignees` | `leads.approve` | prototype: users the caller may assign leads to, `[{ id, name, designation? }]` |
 | GET | `/leads/:id/activities` | `leads.view` | prototype |
 | POST | `/leads/:id/activities` | `leads.edit` | prototype |
 | POST | `/leads/:id/follow-ups` | `leads.edit` | prototype |

@@ -31,6 +31,7 @@ const run = asyncHandler;
 
 leadsRouter.get('/', canView, validate({ query: leadListQuery }), run(controller.list));
 leadsRouter.post('/', requirePermission('leads', 'create'), validate({ body: createLeadBody }), run(controller.create));
+leadsRouter.get('/assignees', requirePermission('leads', 'approve'), run(controller.assignees));
 leadsRouter.get('/:id', canView, byId, run(controller.detail));
 leadsRouter.patch('/:id', canEdit, byId, validate({ body: updateLeadBody }), run(controller.update));
 leadsRouter.patch('/:id/stage', canEdit, byId, validate({ body: changeStageBody }), run(controller.changeStage));

@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed:access": "tsx src/seed/runSeedAccess.ts",
-    "db:indexes": "tsx src/scripts/syncIndexes.ts"
+    "db:indexes": "tsx src/scripts/syncIndexes.ts",
+    "seed:demo": "tsx src/seed/runSeedDemoCrm.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

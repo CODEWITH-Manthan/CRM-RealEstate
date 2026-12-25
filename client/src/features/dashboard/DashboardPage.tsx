@@ -21,6 +21,7 @@ import {
 } from 'recharts';
 import { KpiCard, PageHeader, PreviewBanner, StatusBadge } from '../../components/common/ui';
 import { PREVIEW_LEADS, REVENUE_SERIES } from '../../lib/previewData';
+import { LiveCrmSummary } from './LiveCrmSummary';
 
 type Period = 'monthly' | 'weekly' | 'yearly';
 
@@ -39,6 +40,7 @@ export function DashboardPage() {
 
   return (
     <>
+      <LiveCrmSummary />
       <PreviewBanner />
       <PageHeader
         title="Executive Overview"

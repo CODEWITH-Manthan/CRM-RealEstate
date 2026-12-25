@@ -1,12 +1,16 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Building2, Eye, EyeOff, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useTheme } from '../../app/ThemeContext';
-import { apiRequest, setAccessToken } from '../../lib/api';
+import { useAuth } from '../../app/AuthContext';
+import { apiRequest, errorText } from '../../lib/api';
 
 export function SignInPage() {
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { status, signIn } = useAuth();
+  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard';
   const [view, setView] = useState<'signin' | 'forgot'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,18 +29,10 @@ export function SignInPage() {
     }
     setLoading(true);
     try {
-      const res = await apiRequest<{ accessToken: string }>('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      setAccessToken(res.data.accessToken);
-      navigate('/dashboard');
+      await signIn(email.trim(), password);
+      navigate(from, { replace: true });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? `${err.message} (Ensure the Express API and MongoDB are running with a seeded user.)`
-          : 'Unable to sign in.',
-      );
+      setError(errorText(err));
     } finally {
       setLoading(false);
     }
@@ -56,6 +52,8 @@ export function SignInPage() {
       setError(err instanceof Error ? err.message : 'Unable to send reset request.');
     }
   };
+
+  if (status === 'signed_in') return <Navigate to={from} replace />;
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-lg bg-surface text-on-surface">
@@ -156,11 +154,14 @@ export function SignInPage() {
                 </button>
               </form>
 
-              <div className="pt-md border-t border-outline flex items-center justify-between text-body-sm">
-                <span className="text-on-surface-muted">No backend running locally?</span>
-                <Link to="/dashboard" className="text-primary font-semibold hover:underline">
-                  Open UI Preview →
-                </Link>
+              <div className="pt-md border-t border-outline flex flex-col gap-xs text-body-sm">
+                <span className="text-on-surface font-semibold">Demo accounts</span>
+                <span className="text-on-surface-muted">
+                  Sign in as <span className="font-mono">role@buildcore.test</span>, for example{' '}
+                  <span className="font-mono">super_admin@buildcore.test</span> or{' '}
+                  <span className="font-mono">sales_exec@buildcore.test</span>. Ask your administrator for
+                  the demo password.
+                </span>
               </div>
             </>
           ) : (
