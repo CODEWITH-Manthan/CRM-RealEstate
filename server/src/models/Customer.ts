@@ -14,6 +14,8 @@ export interface ICustomer extends Document {
   gstin?: string;
   panEncrypted?: string;
   sourceLeadId?: Types.ObjectId;
+  ownerId?: Types.ObjectId;
+  departmentId?: Types.ObjectId;
   status: 'active' | 'inactive';
   notes?: string;
   createdBy?: Types.ObjectId;
@@ -35,6 +37,9 @@ const customerSchema = new Schema<ICustomer>(
     gstin: { type: String, trim: true, uppercase: true },
     panEncrypted: { type: String, select: false },
     sourceLeadId: { type: Schema.Types.ObjectId, ref: 'Lead' },
+    // Data scope: OWN users see customers they own; DEPARTMENT users see their department's.
+    ownerId: { type: Schema.Types.ObjectId, ref: 'User' },
+    departmentId: { type: Schema.Types.ObjectId, ref: 'Department' },
     status: { type: String, enum: ['active', 'inactive'], default: 'active' },
     notes: { type: String },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
@@ -45,6 +50,13 @@ const customerSchema = new Schema<ICustomer>(
 
 customerSchema.index({ name: 1 });
 customerSchema.index({ gstin: 1 }, { sparse: true });
+customerSchema.index({ ownerId: 1, createdAt: -1 });
+customerSchema.index({ departmentId: 1, createdAt: -1 });
+// A lead converts into at most one customer.
+customerSchema.index(
+  { sourceLeadId: 1 },
+  { unique: true, partialFilterExpression: { sourceLeadId: { $type: 'objectId' } } },
+);
 
 customerSchema.pre('validate', function () {
   // A GSTIN starts with the registrant's state code.

@@ -59,6 +59,23 @@ export const LEAD_STAGES = [
 ] as const;
 export type LeadStage = (typeof LEAD_STAGES)[number];
 
+/** Stages a user may set by hand. `booked` is set only by accepting a quotation (step B rule 1). */
+export const MANUAL_LEAD_STAGES = LEAD_STAGES.filter((s) => s !== 'booked') as Exclude<LeadStage, 'booked'>[];
+
+export const LEAD_SOURCES = [
+  'phone',
+  'whatsapp',
+  'instagram',
+  'website',
+  'facebook',
+  'walk_in',
+  'referral',
+  'partner',
+  'google_ads',
+  'property_portal',
+] as const;
+export type LeadSource = (typeof LEAD_SOURCES)[number];
+
 export const QUOTATION_STATUSES = [
   'draft',
   'pending_approval',

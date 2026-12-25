@@ -110,7 +110,8 @@ describe('validation', () => {
 
 describe('route table', () => {
   it('returns 501 for prototype routes not built yet', async () => {
-    const res = await request(app).get(`${api}/leads/${validId}`).set('Authorization', leadsViewer);
+    // Lead messages arrive with the WhatsApp mock step.
+    const res = await request(app).get(`${api}/leads/${validId}/messages`).set('Authorization', leadsViewer);
     expect(res.status).toBe(501);
     expect(res.body.message).toContain('not implemented yet');
   });
@@ -138,8 +139,12 @@ describe('route table', () => {
   });
 
   it('serves the follow-up and lead-source routers at top level', async () => {
-    const followUps = await request(app).get(`${api}/follow-ups`).set('Authorization', leadsViewer);
-    expect(followUps.status).toBe(501);
+    // A malformed id is rejected by the mounted router before any database access.
+    const followUps = await request(app)
+      .patch(`${api}/follow-ups/not-an-id/complete`)
+      .set('Authorization', tokenWith([{ module: 'leads', actions: ['view', 'edit'] }]))
+      .send({});
+    expect(followUps.status).toBe(400);
     const analytics = await request(app).get(`${api}/lead-sources/analytics`).set('Authorization', leadsViewer);
     expect(analytics.status).toBe(403); // needs reports.view
   });
