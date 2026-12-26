@@ -10,33 +10,37 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'surface': '#F2F0EF',
-        'on-surface': '#44475B',
-        'surface-sidebar': '#44475B',
-        'on-surface-sidebar': '#FFFFFF',
-        'surface-card': '#FFFFFF',
-        'on-surface-card': '#44475B',
-        'surface-elevated': '#F8F7F6',
-        'on-surface-elevated': '#44475B',
-        'on-surface-muted': '#5E6278',
-        'outline': '#E2E1E4',
-        'outline-strong': '#B9BAC0',
+        'surface': '#10141C',
+        'on-surface': '#FFFFFF',
+        'surface-sidebar': '#151B26',
+        'on-surface-sidebar': '#F2F0EF',
+        'surface-card': '#1A222E',
+        'on-surface-card': '#FFFFFF',
+        'surface-elevated': '#232B3A',
+        'on-surface-elevated': '#F2F0EF',
+        'on-surface-muted': '#B9BAC0',
+        'outline': '#2D3546',
+        'outline-strong': '#44475B',
         'primary': '#04B488',
-        'on-primary': '#1F2421',
-        'primary-container': '#E3E5FF',
-        'on-primary-container': '#3242C4',
+        'on-primary': '#06241B',
+        'primary-container': '#0E3B33',
+        'on-primary-container': '#CDF5E8',
+        'secondary': '#5367F5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#242B52',
+        'on-secondary-container': '#E3E5FF',
         'success': '#00D09C',
-        'on-success': '#1F2421',
-        'success-container': '#CDF5E8',
-        'on-success-container': '#037A5C',
-        'warning': '#D97706',
-        'on-warning': '#2A2A2A',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#92400E',
-        'danger': '#DC2626',
-        'on-danger': '#FFFFFF',
-        'danger-container': '#FEE2E2',
-        'on-danger-container': '#991B1B',
+        'on-success': '#06241B',
+        'success-container': '#0D352C',
+        'on-success-container': '#CDF5E8',
+        'warning': '#F4B84A',
+        'on-warning': '#241803',
+        'warning-container': '#2B2214',
+        'on-warning-container': '#F4B84A',
+        'danger': '#F16C78',
+        'on-danger': '#28090B',
+        'danger-container': '#2F151D',
+        'on-danger-container': '#F16C78',
       },
       borderRadius: {
         'sm': '6px',
@@ -91,178 +95,128 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <style>/* BuildCore CRM — Integrated CRM & ERP Colour Palette */
+  <style>/* BuildCore CRM — Reference Bento Slate + Integrated CRM & ERP Colour Palette */
 body {
-  background-color: #F2F0EF;
-  color: #44475B;
+  background-color: #10141C !important;
+  color: #FFFFFF !important;
   background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.08), transparent 46%),
-    radial-gradient(ellipse at 85% 88%, rgba(0, 208, 156, 0.08), transparent 44%) !important;
+    radial-gradient(ellipse at 16% 6%, rgba(0, 208, 156, 0.08), transparent 44%),
+    radial-gradient(ellipse at 86% 90%, rgba(83, 103, 245, 0.08), transparent 44%) !important;
 }
 
-/* Top Header Bar stays Pure White (#FFFFFF) */
-header.bg-surface-sidebar\/80,
-header.bg-surface-sidebar\/75 {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  border-color: #E2E1E4 !important;
-}
-
-/* Slate Charcoal (#44475B) Sidebar across all screens */
+/* Sidebar (#151B26) with Reference 2x3 Bento Grid + Vibrant Mint (#00D09C) Active Tile */
 aside.bg-surface-sidebar\/80,
 aside.bg-surface-sidebar,
 #app-sidebar {
-  background-color: #44475B !important;
-  border-color: #36394A !important;
-  color: #FFFFFF !important;
-}
-
-aside.bg-surface-sidebar\/80 .border-outline,
-aside.bg-surface-sidebar\/80 .border-b,
-aside.bg-surface-sidebar\/80 .border-t,
-#app-sidebar .border-outline,
-#app-sidebar .border-b,
-#app-sidebar .border-t {
-  border-color: rgba(185, 186, 192, 0.22) !important;
-}
-
-aside.bg-surface-sidebar\/80 .text-on-surface,
-#app-sidebar .text-on-surface {
-  color: #FFFFFF !important;
-}
-
-aside.bg-surface-sidebar\/80 .text-on-surface-muted,
-#app-sidebar .text-on-surface-muted {
-  color: #D2D4DC !important;
-}
-
-aside.bg-surface-sidebar\/80 nav a:hover,
-#app-sidebar nav a:hover {
-  background-color: rgba(255, 255, 255, 0.10) !important;
-  color: #FFFFFF !important;
+  background-color: #151B26 !important;
+  border-color: #2D3546 !important;
+  color: #F2F0EF !important;
 }
 
 aside.bg-surface-sidebar\/80 nav a[aria-current="page"],
 #app-sidebar nav a[aria-current="page"] {
-  background-color: rgba(0, 208, 156, 0.18) !important;
-  color: #FFFFFF !important;
-  border-left: 3px solid #00D09C;
+  background: #00D09C !important;
+  color: #06241B !important;
+  border: 1px solid #04B488 !important;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(0, 208, 156, 0.45);
 }
 
 aside.bg-surface-sidebar\/80 nav a[aria-current="page"] .material-symbols-outlined,
 #app-sidebar nav a[aria-current="page"] .material-symbols-outlined {
-  color: #00D09C !important;
+  color: #06241B !important;
 }
 
-aside.bg-surface-sidebar\/80 #role-preview-trigger,
-aside.bg-surface-sidebar\/80 .border-t > div.rounded,
-#app-sidebar #role-preview-trigger,
-#app-sidebar .border-t > div.rounded {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(185, 186, 192, 0.28) !important;
-  box-shadow: none !important;
+aside.bg-surface-sidebar\/80 nav a:not([aria-current="page"]):hover,
+#app-sidebar nav a:not([aria-current="page"]):hover {
+  background-color: #232B3A !important;
+  color: #FFFFFF !important;
+  border-color: #44475B !important;
 }
 
-aside.bg-surface-sidebar\/80 #role-preview-trigger:hover,
-#app-sidebar #role-preview-trigger:hover {
-  border-color: #00D09C !important;
+/* Top Header */
+header.bg-surface-sidebar\/80,
+header.bg-surface-sidebar\/75 {
+  background-color: rgba(16, 20, 28, 0.88) !important;
+  border-color: #2D3546 !important;
 }
 
-aside.bg-surface-sidebar\/80 #role-preview-menu,
-#app-sidebar #role-preview-menu {
-  background-color: #FFFFFF !important;
-  border-color: #B9BAC0 !important;
-  color: #44475B !important;
-}
-
-aside.bg-surface-sidebar\/80 #role-preview-menu .text-on-surface,
-#app-sidebar #role-preview-menu .text-on-surface {
-  color: #44475B !important;
-}
-
-aside.bg-surface-sidebar\/80 #role-preview-menu .text-on-surface-muted,
-#app-sidebar #role-preview-menu .text-on-surface-muted {
-  color: #5E6278 !important;
-}
-
-aside.bg-surface-sidebar\/80 #role-preview-menu .text-primary,
-#app-sidebar #role-preview-menu .text-primary {
-  color: #3649D6 !important;
-}
-
-/* Pure White Cards & Glassmorphism */
+/* Cards (#1A222E) & Elevated (#232B3A) with subtle #2D3546 / #44475B borders */
 .rounded-md.bg-surface-card\/85,
 .rounded-md.bg-surface-card\/70,
 .rounded-md.bg-surface-card {
-  background-color: #FFFFFF !important;
-  border-color: rgba(185, 186, 192, 0.7) !important;
+  background-color: #1A222E !important;
+  border-color: #2D3546 !important;
   box-shadow:
-    0 10px 28px -6px rgba(68, 71, 91, 0.08),
-    0 2px 6px -1px rgba(68, 71, 91, 0.04),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95) !important;
+    0 10px 26px -10px rgba(4, 8, 16, 0.7),
+    inset 0 1px 0 0 rgba(242, 240, 239, 0.04) !important;
 }
 
-/* Primary Buttons (#04B488) & Vibrant Mint Hover (#00D09C) */
+.rounded-md.bg-surface-card\/85:hover,
+.rounded-md.bg-surface-card\/70:hover {
+  border-color: #44475B !important;
+}
+
+/* Primary Buttons (#04B488 / #00D09C) & Accessible Link Text */
+.text-primary {
+  color: #00D09C !important;
+}
+
+button.bg-primary,
+a.bg-primary {
+  background-color: #04B488 !important;
+  color: #06241B !important;
+}
+
 button.bg-primary:hover,
 a.bg-primary:hover {
   background-color: #00D09C !important;
-  color: #1F2421 !important;
+  color: #06241B !important;
 }
 
-/* Royal Blue (#5367F5 / WCAG-safe #3649D6) for Links & Selected Text */
-.text-primary {
-  color: #3649D6 !important;
-}
-
-/* Deep Mint (#037A5C) for accessible success text on light surfaces */
-.text-success {
-  color: #037A5C !important;
-}
-
-/* SVG Chart Polarity in Light Palette */
-svg line[stroke="#2A2D35"] {
-  stroke: #E2E1E4 !important;
-}
-svg line[stroke="#383C47"] {
-  stroke: #B9BAC0 !important;
-}
-svg text[fill="#9297A2"] {
-  fill: #5E6278 !important;
-}
-svg text[fill="#F5F5F5"] {
-  fill: #44475B !important;
-}
-svg rect[fill="#22252B"] {
-  fill: #FFFFFF !important;
-  stroke: #B9BAC0 !important;
-}
-svg circle[stroke="#1B1D22"] {
-  stroke: #FFFFFF !important;
-}
-
-/* Dark Mode Toggle Support */
-html.dark body {
-  background-color: #101114 !important;
-  color: #F5F5F5 !important;
+/* Light Mode Toggle Support (Strict Integrated CRM & ERP PDF Palette) */
+html.light body {
+  background-color: #F2F0EF !important;
+  color: #44475B !important;
   background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(83, 103, 245, 0.14), transparent 46%),
-    radial-gradient(ellipse at 85% 88%, rgba(4, 180, 136, 0.10), transparent 44%) !important;
+    radial-gradient(ellipse at 18% 8%, rgba(4, 180, 136, 0.07), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(83, 103, 245, 0.07), transparent 44%) !important;
 }
-html.dark header.bg-surface-sidebar\/80,
-html.dark header.bg-surface-sidebar\/75 {
-  background-color: rgba(21, 22, 26, 0.88) !important;
-  border-color: #2A2D35 !important;
+html.light header.bg-surface-sidebar\/80,
+html.light header.bg-surface-sidebar\/75 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #B9BAC0 !important;
 }
-html.dark .bg-surface { background-color: #101114 !important; }
-html.dark .bg-surface-card, html.dark .bg-surface-card\/85, html.dark .bg-surface-card\/70 { background-color: rgba(27, 29, 34, 0.88) !important; }
-html.dark .bg-surface-elevated, html.dark .bg-surface-elevated\/65 { background-color: rgba(34, 37, 43, 0.85) !important; }
-html.dark .border-outline { border-color: #2A2D35 !important; }
-html.dark .border-outline-strong, html.dark .border-outline-strong\/80 { border-color: #383C47 !important; }
-html.dark .text-on-surface, html.dark .text-on-surface-card, html.dark .text-on-surface-elevated { color: #F5F5F5 !important; }
-html.dark .text-on-surface-muted { color: #9297A2 !important; }
-html.dark .bg-primary-container { background-color: #23284A !important; }
-html.dark .text-on-primary-container { color: #E3E5FF !important; }
-html.dark .bg-success-container { background-color: #0D2D24 !important; }
-html.dark .text-on-success-container { color: #00D09C !important; }
+html.light aside.bg-surface-sidebar\/80,
+html.light aside.bg-surface-sidebar,
+html.light #app-sidebar {
+  background-color: #44475B !important;
+  border-color: #36394B !important;
+  color: #F2F0EF !important;
+}
+html.light aside#app-sidebar nav a[aria-current="page"] {
+  background: #00D09C !important;
+  color: #06241B !important;
+}
+html.light .rounded-md.bg-surface-card\/85,
+html.light .rounded-md.bg-surface-card\/70,
+html.light .rounded-md.bg-surface-card {
+  background-color: #FFFFFF !important;
+  border-color: #B9BAC0 !important;
+  box-shadow: 0 8px 24px -6px rgba(68, 71, 91, 0.10) !important;
+}
+html.light .text-on-surface,
+html.light .text-on-surface-card,
+html.light .text-on-surface-elevated { color: #44475B !important; }
+html.light .text-on-surface-muted { color: #676A7E !important; }
+html.light .bg-surface-elevated, html.light .bg-surface-elevated\/65 { background-color: #F2F0EF !important; }
+html.light .border-outline { border-color: #B9BAC0 !important; }
+html.light .bg-primary-container { background-color: #CDF5E8 !important; }
+html.light .text-on-primary-container { color: #036B50 !important; }
+html.light .bg-success-container { background-color: #CDF5E8 !important; }
+html.light .text-on-success-container { color: #036B50 !important; }
+html.light .bg-secondary-container { background-color: #E3E5FF !important; }
+html.light .text-on-secondary-container { color: #3647C9 !important; }
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
@@ -270,14 +224,14 @@ html.dark .text-on-success-container { color: #00D09C !important; }
 </head>
 <body class="bg-surface text-on-surface font-body antialiased" style="background-image: radial-gradient(ellipse at 18% 8%, rgba(108, 140, 255, 0.12), transparent 46%), radial-gradient(ellipse at 85% 88%, rgba(39, 201, 151, 0.08), transparent 44%);">
   <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Left Sidebar -->
-    <aside id="app-sidebar" class="w-64 shrink-0 min-h-[1024px] bg-surface-sidebar/80 border-r border-outline flex flex-col justify-between transition-all duration-surface-enter backdrop-blur-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div>
+    <!-- Left Sidebar (Reference 2x3 Bento Grid + Grouped Modules) -->
+    <aside id="app-sidebar" class="w-64 shrink-0 min-h-[1024px] bg-surface-sidebar border-r border-outline flex flex-col justify-between transition-all duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
         <!-- Brand Header -->
         <div class="h-16 px-lg flex items-center justify-between border-b border-outline">
           <a href="../dashboard/Dashboard.html" class="flex items-center gap-md">
-            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            <div class="w-8 h-8 rounded-full bg-surface-elevated border border-outline-strong text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">domain</span>
             </div>
             <div class="sidebar-label">
               <div class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">BuildCore</div>
@@ -289,94 +243,83 @@ html.dark .text-on-success-container { color: #00D09C !important; }
           </button>
         </div>
 
-        <!-- Navigation Groups -->
+        <!-- Sidebar Search -->
+        <div class="px-md pt-md">
+          <div class="relative">
+            <span class="material-symbols-outlined text-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" style="font-size: 16px;" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search here.." class="w-full rounded bg-surface-elevated border border-outline pl-3xl pr-md py-xs font-body text-body-sm text-on-surface placeholder-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Navigation -->
         <nav id="sidebar-nav" class="p-md flex flex-col gap-lg" aria-label="Main Navigation">
-          <!-- Workspace -->
-          <div class="nav-group flex flex-col gap-xs" data-group="workspace">
-            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Workspace</div>
-            <a href="../dashboard/Dashboard.html" data-module="dashboard" class="flex items-center gap-md px-sm py-sm rounded bg-primary-container text-on-primary-container font-body text-label-lg" aria-current="page">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">space_dashboard</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+          <!-- 2x3 Bento Tile Grid -->
+          <div class="nav-group grid grid-cols-2 gap-sm" data-group="workspace">
+            <a href="../dashboard/Dashboard.html" data-module="dashboard" class="flex flex-col items-center justify-center gap-xs p-md rounded-md border border-primary bg-success text-on-success font-body text-label-sm text-center transition-colors duration-state-change" aria-current="page">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">grid_view</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Dashboard</span>
             </a>
-            <a href="../leads-management/LeadsManagement.html" data-module="leads" class="flex items-center justify-between px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="flex items-center gap-md">
-                <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">person_search</span>
-                <span class="sidebar-label" data-design-text-token="label-lg">Leads &amp; CRM</span>
-              </span>
-              <span class="sidebar-label px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+            <a href="../leads-management/LeadsManagement.html" data-module="leads" class="flex flex-col items-center justify-center gap-xs p-md rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-sm text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">person_search</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Leads</span>
             </a>
-            <a href="../customer-management/CustomerManagement.html" data-module="customers" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">groups</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Contacts / Customers</span>
+            <a href="../customer-management/CustomerManagement.html" data-module="customers" class="flex flex-col items-center justify-center gap-xs p-md rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-sm text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">groups</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Customers</span>
             </a>
-            <a href="../deals-quotations/DealsQuotations.html" data-module="quotations" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">request_quote</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Deals &amp; Quotations</span>
+            <a href="../deals-quotations/DealsQuotations.html" data-module="quotations" class="flex flex-col items-center justify-center gap-xs p-md rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-sm text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">request_quote</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Deals</span>
             </a>
-            <a href="#calendar" data-module="calendar" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">calendar_month</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Calendar &amp; Follow-ups</span>
+            <a href="../projects-management/ProjectsManagement.html" data-module="projects" class="flex flex-col items-center justify-center gap-xs p-md rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-sm text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">apartment</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Projects</span>
+            </a>
+            <a href="../invoices-payments/InvoicesPayments.html" data-module="invoices" class="flex flex-col items-center justify-center gap-xs p-md rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-sm text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">receipt_long</span>
+              <span class="sidebar-label" data-design-text-token="label-sm">Invoices</span>
             </a>
           </div>
 
-          <!-- Operations -->
+          <!-- Favorite Shortcuts -->
           <div class="nav-group flex flex-col gap-xs" data-group="operations">
-            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Operations</div>
-            <a href="../projects-management/ProjectsManagement.html" data-module="projects" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">apartment</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Projects &amp; Budgets</span>
+            <div class="sidebar-label px-xs font-body text-label-sm text-on-surface-muted flex items-center gap-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">expand_more</span>
+              <span>Favorite</span>
+            </div>
+            <a href="../projects-management/ProjectsManagement.html" data-module="daily-progress" class="flex items-center gap-md px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+              <span class="w-2.5 h-2.5 rounded-sm bg-success shrink-0"></span>
+              <span class="sidebar-label" data-design-text-token="body-sm">Skyline Crest</span>
             </a>
-            <a href="#daily-progress" data-module="daily-progress" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">task_alt</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Daily Progress</span>
+            <a href="../leads-management/LeadsManagement.html" data-module="calendar" class="flex items-center gap-md px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+              <span class="w-2.5 h-2.5 rounded-sm bg-secondary shrink-0"></span>
+              <span class="sidebar-label" data-design-text-token="body-sm">Q4 Pipeline</span>
             </a>
-            <a href="../procurement-inventory/ProcurementInventory.html" data-module="procurement" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">shopping_cart</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Purchase Orders</span>
-            </a>
-            <a href="../procurement-inventory/ProcurementInventory.html#inventory" data-module="inventory" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">inventory_2</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Inventory &amp; Stock</span>
-            </a>
-            <a href="../procurement-inventory/ProcurementInventory.html#vendors" data-module="material-requests" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">engineering</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Material Requests</span>
+            <a href="../finance-accounting/FinanceAccounting.html" data-module="payments" class="flex items-center gap-md px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+              <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0"></span>
+              <span class="sidebar-label" data-design-text-token="body-sm">GST &amp; Ledgers</span>
             </a>
           </div>
 
-          <!-- Finance -->
-          <div class="nav-group flex flex-col gap-xs" data-group="finance">
-            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Finance</div>
-            <a href="../invoices-payments/InvoicesPayments.html" data-module="invoices" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">receipt_long</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Invoices</span>
-            </a>
-            <a href="../invoices-payments/InvoicesPayments.html#payments" data-module="payments" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">payments</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Payments</span>
-            </a>
-            <a href="../finance-accounting/FinanceAccounting.html#expenses" data-module="site-expenses" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">account_balance_wallet</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Site Expenses</span>
-            </a>
-            <a href="../finance-accounting/FinanceAccounting.html" data-module="accounting" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">account_balance</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Ledgers &amp; Bank</span>
-            </a>
-          </div>
-
-          <!-- Management & System -->
+          <!-- Operations & Admin Modules -->
           <div class="nav-group flex flex-col gap-xs" data-group="management">
-            <div class="sidebar-label px-sm font-body text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Management</div>
-            <a href="#hr" data-module="hr" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
-              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">badge</span>
-              <span class="sidebar-label" data-design-text-token="label-lg">Payroll &amp; HR</span>
+            <div class="sidebar-label px-xs font-body text-label-sm text-on-surface-muted flex items-center gap-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">expand_more</span>
+              <span>Operations</span>
+            </div>
+            <a href="../procurement-inventory/ProcurementInventory.html" data-module="procurement" class="flex items-center gap-md px-sm py-sm rounded-md bg-surface-card/70 border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">shopping_cart</span>
+              <span class="sidebar-label" data-design-text-token="label-lg">Procurement</span>
             </a>
-            <a href="../analytics-reports/AnalyticsReports.html" data-module="reports" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+            <a href="../finance-accounting/FinanceAccounting.html" data-module="accounting" class="flex items-center gap-md px-sm py-sm rounded-md bg-surface-card/70 border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">account_balance</span>
+              <span class="sidebar-label" data-design-text-token="label-lg">Finance &amp; Ledgers</span>
+            </a>
+            <a href="../analytics-reports/AnalyticsReports.html" data-module="reports" class="flex items-center gap-md px-sm py-sm rounded-md bg-surface-card/70 border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
               <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">analytics</span>
               <span class="sidebar-label" data-design-text-token="label-lg">Analytics &amp; Reports</span>
             </a>
-            <a href="../roles-permissions/RolesPermissions.html" data-module="roles" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
+            <a href="../roles-permissions/RolesPermissions.html" data-module="roles" class="flex items-center gap-md px-sm py-sm rounded-md bg-surface-card/70 border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-body text-label-lg transition-colors duration-state-change">
               <span class="material-symbols-outlined shrink-0" style="font-size: 18px;" aria-hidden="true">admin_panel_settings</span>
               <span class="sidebar-label" data-design-text-token="label-lg">Roles &amp; Permissions</span>
             </a>
@@ -386,14 +329,14 @@ html.dark .text-on-success-container { color: #00D09C !important; }
 
       <!-- Bottom Profile + Prototype Role Preview Menu -->
       <div class="p-md border-t border-outline relative">
-        <div id="role-preview-menu" class="hidden absolute bottom-20 left-md right-md bg-surface-card/95 border border-outline-strong rounded-md p-sm z-40 backdrop-blur-xl shadow-2xl max-h-96 overflow-y-auto">
+        <div id="role-preview-menu" class="hidden absolute bottom-20 left-md right-md bg-surface-card border border-outline-strong rounded-md p-sm z-40 shadow-2xl max-h-96 overflow-y-auto">
           <div class="px-sm py-xs border-b border-outline mb-xs">
             <div class="font-body text-label-sm uppercase text-primary">Prototype Role Preview</div>
             <div class="font-body text-label-sm text-on-surface-muted">Demo switcher only</div>
           </div>
           <div id="role-preview-options" class="flex flex-col gap-xs"></div>
         </div>
-        <button id="role-preview-trigger" type="button" class="w-full text-left flex items-center justify-between gap-sm p-sm rounded bg-surface-card/85 border border-outline-strong/80 hover:border-primary/50 transition-colors duration-state-change backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+        <button id="role-preview-trigger" type="button" class="w-full text-left flex items-center justify-between gap-sm p-sm rounded-md bg-surface-card border border-outline hover:border-outline-strong transition-colors duration-state-change">
           <div class="flex items-center gap-sm min-w-0">
             <div id="profile-avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-sm shrink-0">AM</div>
             <div class="sidebar-label min-w-0">
@@ -470,574 +413,393 @@ html.dark .text-on-success-container { color: #00D09C !important; }
         <div id="role-dynamic-view" class="hidden flex flex-col gap-xl"></div>
         <div id="super-admin-view" class="flex flex-col gap-xl">
         <!-- Page Title Row -->
-        <div class="flex items-center justify-between gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
           <div>
-            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Executive Overview</h1>
-            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Real-time sales pipeline, active construction sites, and cashflow as of 10 Dec 2026</p>
+            <h1 id="dashboard-greeting" class="font-headline text-display-md text-on-surface" data-design-text-token="display-md">Executive Dashboard</h1>
+            <p class="font-body text-body-sm text-on-surface-muted mt-xs" data-design-text-token="body-sm">Track company finances, sales pipeline, active construction sites, and operational costs.</p>
           </div>
           <div class="flex items-center gap-sm">
-            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-card/85 border border-outline-strong/80 text-on-surface font-body text-label-lg hover:border-outline-strong backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">calendar_today</span>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-surface-card border border-outline text-on-surface font-body text-label-lg hover:border-outline-strong transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">calendar_today</span>
               <span data-design-text-token="label-lg">Dec 2026</span>
             </button>
-            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-card/85 border border-outline-strong/80 text-on-surface font-body text-label-lg hover:border-outline-strong backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">download</span>
-              <span data-design-text-token="label-lg">Export Report</span>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-surface-card border border-outline text-on-surface font-body text-label-lg hover:border-outline-strong transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">ios_share</span>
+              <span data-design-text-token="label-lg">Export</span>
             </button>
           </div>
         </div>
 
-        <!-- 6 KPI Cards (3x2 Executive Grid) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl" aria-label="Key Performance Indicators">
+        <!-- Top 4-Column KPI Row (Reference Icon-Left Metric Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg" aria-label="Key Performance Indicators">
           <!-- KPI 1 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Total Leads</span>
-              <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">group_add</span>
-              </span>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline hover:border-outline-strong transition-colors duration-state-change rounded-md p-lg flex items-center gap-lg">
+            <div class="w-11 h-11 rounded-full bg-success-container border border-primary/30 text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">payments</span>
             </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">1,284</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">+14.6% vs last month</span>
-              <svg class="w-20 h-8 text-success shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 27 L16 21 L30 23 L46 13 L62 15 L78 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="min-w-0">
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹42.8L</div>
+              <div class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Revenue</div>
+              <div class="font-body text-label-sm text-success mt-xs tabular-nums" data-design-text-token="label-sm">↑ 18.5% from last month</div>
             </div>
           </article>
 
           <!-- KPI 2 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Active Deals</span>
-              <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">handshake</span>
-              </span>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline hover:border-outline-strong transition-colors duration-state-change rounded-md p-lg flex items-center gap-lg">
+            <div class="w-11 h-11 rounded-full bg-danger-container border border-danger/30 text-danger flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">receipt_long</span>
             </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">86</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">+8.2% vs last month</span>
-              <svg class="w-20 h-8 text-primary shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 25 L18 22 L32 16 L48 18 L64 9 L78 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="min-w-0">
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹12.6L</div>
+              <div class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Monthly Expenses</div>
+              <div class="font-body text-label-sm text-danger mt-xs tabular-nums" data-design-text-token="label-sm">↑ 8.3% from last month</div>
             </div>
           </article>
 
           <!-- KPI 3 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Conversion Rate</span>
-              <span class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">trending_up</span>
-              </span>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline hover:border-outline-strong transition-colors duration-state-change rounded-md p-lg flex items-center gap-lg">
+            <div class="w-11 h-11 rounded-full bg-secondary-container border border-secondary/30 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">trending_up</span>
             </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">24.8%</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">+2.4% vs last month</span>
-              <svg class="w-20 h-8 text-success shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 28 L18 24 L34 19 L50 15 L64 11 L78 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="min-w-0">
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,284</div>
+              <div class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active Leads</div>
+              <div class="font-body text-label-sm text-success mt-xs tabular-nums" data-design-text-token="label-sm">↑ 14.6% from last month</div>
             </div>
           </article>
 
           <!-- KPI 4 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Revenue This Month</span>
-              <span class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">payments</span>
-              </span>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline hover:border-outline-strong transition-colors duration-state-change rounded-md p-lg flex items-center gap-lg">
+            <div class="w-11 h-11 rounded-full bg-warning-container border border-warning/30 text-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">apartment</span>
             </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹42.8L</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">+18.5% vs last month</span>
-              <svg class="w-20 h-8 text-success shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 27 L16 22 L32 18 L48 13 L64 9 L78 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </div>
-          </article>
-
-          <!-- KPI 5 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Outstanding Payments</span>
-              <span class="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">account_balance_wallet</span>
-              </span>
-            </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹12.6L</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">4 overdue invoices</span>
-              <svg class="w-20 h-8 text-warning shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 12 L18 16 L32 14 L48 20 L64 18 L78 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </div>
-          </article>
-
-          <!-- KPI 6 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card/85 border border-outline-strong/80 hover:border-outline-strong transition-colors duration-state-change rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between gap-md">
-              <span class="font-body text-body-md text-on-surface-muted font-semibold" data-design-text-token="body-md">Active Projects</span>
-              <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">apartment</span>
-              </span>
-            </div>
-            <div class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">18</div>
-            <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
-              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">15 sites on schedule</span>
-              <svg class="w-20 h-8 text-primary shrink-0" viewBox="0 0 80 32" fill="none" aria-hidden="true"><path d="M2 23 L18 20 L32 20 L48 14 L64 14 L78 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="min-w-0">
+              <div class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18 Sites</div>
+              <div class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pending Milestones</div>
+              <div class="font-body text-label-sm text-on-surface-muted mt-xs tabular-nums" data-design-text-token="label-sm">15 sites on schedule</div>
             </div>
           </article>
         </section>
 
-        <!-- Main Analytics + Lead Pipeline -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
-          <!-- Revenue Analytics Chart (7 cols) -->
-          <article class="lg:col-span-7 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex flex-wrap items-center justify-between gap-md">
-              <div>
-                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Revenue Analytics</h2>
-                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Billed milestones &amp; collections vs previous period</p>
+        <!-- Row 2: Pipeline Breakdown + Lead Sources Donut + Cash Flow Overview -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Pipeline by Project (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Pipeline by Project</h2>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">This Month</span>
+            </div>
+            <div class="flex flex-col gap-md">
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Skyline Crest</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-success" style="width: 84%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹5.2Cr</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">41.9%</span>
               </div>
-              <div class="flex items-center gap-xs bg-surface-elevated/65 p-xs rounded border border-outline">
-                <button type="button" class="rev-filter px-md py-xs rounded bg-primary-container text-on-primary-container font-body text-label-sm" data-period="monthly">Monthly</button>
-                <button type="button" class="rev-filter px-md py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-label-sm" data-period="weekly">Weekly</button>
-                <button type="button" class="rev-filter px-md py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-label-sm" data-period="yearly">Yearly</button>
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Aurelia Villas</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-success" style="width: 56%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹2.1Cr</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">16.9%</span>
+              </div>
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Verdant Tech</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-success" style="width: 48%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹1.8Cr</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">14.9%</span>
+              </div>
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Metro Hub</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 42%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹1.6Cr</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">13.3%</span>
+              </div>
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Palm Grove</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 28%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹95L</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">7.6%</span>
+              </div>
+              <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto] items-center gap-sm font-body text-body-sm">
+                <span class="text-on-surface-muted truncate">Crestview</span>
+                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 20%"></div></div>
+                <span class="text-right text-on-surface tabular-nums">₹70L</span>
+                <span class="text-right text-on-surface-muted tabular-nums w-11">5.6%</span>
               </div>
             </div>
+          </article>
 
-            <!-- Legend & Tooltip Summary -->
-            <div class="flex flex-wrap items-center justify-between gap-md px-md py-sm rounded bg-surface-elevated/65 border border-outline">
-              <div class="flex items-center gap-lg">
-                <span class="flex items-center gap-xs font-body text-body-sm text-on-surface">
-                  <span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Current Period (₹42.8L)
-                </span>
-                <span class="flex items-center gap-xs font-body text-body-sm text-on-surface-muted">
-                  <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span> Previous Period (₹36.1L)
-                </span>
-              </div>
-              <span class="font-mono text-mono-sm text-on-success-container tabular-nums" data-design-text-token="mono-sm">Dec 2026: +18.5% YoY</span>
+          <!-- Lead & Expense Categories Donut (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cost Categories</h2>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">This Month</span>
             </div>
+            <div class="flex items-center justify-between gap-lg">
+              <svg viewBox="0 0 120 120" class="w-32 h-32 shrink-0" role="img" aria-label="Cost categories donut chart">
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#232B3A" stroke-width="18"></circle>
+                <!-- Vibrant Mint 45% -->
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#00D09C" stroke-width="18" stroke-dasharray="118.7 263.9" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+                <!-- Royal Blue 18% -->
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#5367F5" stroke-width="18" stroke-dasharray="47.5 263.9" stroke-dashoffset="-118.7" transform="rotate(-90 60 60)"></circle>
+                <!-- Amber 15% -->
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#F4B84A" stroke-width="18" stroke-dasharray="39.6 263.9" stroke-dashoffset="-166.2" transform="rotate(-90 60 60)"></circle>
+                <!-- Mint Green 12% -->
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#04B488" stroke-width="18" stroke-dasharray="31.7 263.9" stroke-dashoffset="-205.8" transform="rotate(-90 60 60)"></circle>
+                <!-- Muted Grey 10% -->
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#B9BAC0" stroke-width="18" stroke-dasharray="26.4 263.9" stroke-dashoffset="-237.5" transform="rotate(-90 60 60)"></circle>
+              </svg>
+              <div class="flex-1 flex flex-col gap-sm font-body text-body-sm">
+                <div class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-success"></span>Materials</span><span class="text-on-surface-muted tabular-nums">45.0%</span></div>
+                <div class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>Marketing</span><span class="text-on-surface-muted tabular-nums">18.0%</span></div>
+                <div class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-warning"></span>Site Ops</span><span class="text-on-surface-muted tabular-nums">15.0%</span></div>
+                <div class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Labour</span><span class="text-on-surface-muted tabular-nums">12.0%</span></div>
+                <div class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-sm bg-on-surface-muted"></span>Other</span><span class="text-on-surface-muted tabular-nums">10.0%</span></div>
+              </div>
+            </div>
+          </article>
 
-            <!-- SVG Area Chart -->
+          <!-- Cash Flow Overview Area Chart (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cash Flow Overview</h2>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="rev-filter px-sm py-xs rounded bg-primary-container text-on-primary-container font-body text-label-sm" data-period="monthly">Monthly</button>
+                <button type="button" class="rev-filter px-sm py-xs rounded text-on-surface-muted hover:text-on-surface font-body text-label-sm" data-period="yearly">Yearly</button>
+              </div>
+            </div>
             <div class="relative w-full">
-              <svg viewBox="0 0 640 220" class="w-full h-56" role="img" aria-label="Revenue over time chart">
+              <svg viewBox="0 0 360 160" class="w-full h-40" role="img" aria-label="Cash flow overview area chart">
                 <defs>
-                  <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#6C8CFF" stop-opacity="0.28"></stop>
-                    <stop offset="100%" stop-color="#6C8CFF" stop-opacity="0.0"></stop>
+                  <linearGradient id="mintCashFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00D09C" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#00D09C" stop-opacity="0.0"></stop>
                   </linearGradient>
                 </defs>
-                <!-- Grid lines -->
-                <line x1="48" y1="20" x2="620" y2="20" stroke="#2A2D35" stroke-dasharray="4 4"></line>
-                <line x1="48" y1="65" x2="620" y2="65" stroke="#2A2D35" stroke-dasharray="4 4"></line>
-                <line x1="48" y1="110" x2="620" y2="110" stroke="#2A2D35" stroke-dasharray="4 4"></line>
-                <line x1="48" y1="155" x2="620" y2="155" stroke="#2A2D35" stroke-dasharray="4 4"></line>
-                <line x1="48" y1="190" x2="620" y2="190" stroke="#2A2D35"></line>
-
-                <!-- Y-Axis Labels -->
-                <text x="6" y="24" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">₹50L</text>
-                <text x="6" y="69" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">₹38L</text>
-                <text x="6" y="114" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">₹25L</text>
-                <text x="6" y="159" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">₹12L</text>
-                <text x="14" y="194" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">₹0</text>
-
-                <!-- Previous Period Dashed Line -->
-                <path d="M 60 150 C 120 142, 160 120, 220 126 C 280 132, 320 105, 380 96 C 440 88, 500 76, 610 68" fill="none" stroke="#5B6170" stroke-width="2" stroke-dasharray="5 5"></path>
-
-                <!-- Current Period Area & Line -->
-                <path d="M 60 138 C 120 125, 160 95, 220 102 C 280 108, 320 75, 380 68 C 440 60, 500 44, 610 34 L 610 190 L 60 190 Z" fill="url(#revFill)"></path>
-                <path d="M 60 138 C 120 125, 160 95, 220 102 C 280 108, 320 75, 380 68 C 440 60, 500 44, 610 34" fill="none" stroke="#6C8CFF" stroke-width="2.5" stroke-linecap="round"></path>
-
-                <!-- Active Data Point & Tooltip -->
-                <line x1="490" y1="30" x2="490" y2="190" stroke="#383C47" stroke-dasharray="3 3"></line>
-                <circle cx="490" cy="48" r="5" fill="#6C8CFF" stroke="#1B1D22" stroke-width="2"></circle>
-                <rect x="415" y="10" width="150" height="30" rx="6" fill="#22252B" stroke="#383C47"></rect>
-                <text x="427" y="29" fill="#F5F5F5" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">Nov: ₹39.4L (+16%)</text>
-
-                <!-- X-Axis Labels -->
-                <text x="54" y="210" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">Jul</text>
-                <text x="164" y="210" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">Aug</text>
-                <text x="274" y="210" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">Sep</text>
-                <text x="384" y="210" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">Oct</text>
-                <text x="484" y="210" fill="#9297A2" font-size="11" font-family="Plus Jakarta Sans">Nov</text>
-                <text x="596" y="210" fill="#F5F5F5" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">Dec</text>
+                <line x1="36" y1="20" x2="348" y2="20" stroke="#2D3546" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="55" x2="348" y2="55" stroke="#2D3546" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="90" x2="348" y2="90" stroke="#2D3546" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="125" x2="348" y2="125" stroke="#2D3546"></line>
+                <text x="4" y="24" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹50L</text>
+                <text x="4" y="59" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹35L</text>
+                <text x="4" y="94" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹20L</text>
+                <text x="14" y="129" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹0</text>
+                <path d="M 44 108 L 88 92 L 132 98 L 176 74 L 220 82 L 264 56 L 308 62 L 344 36 L 344 125 L 44 125 Z" fill="url(#mintCashFill)"></path>
+                <path d="M 44 108 L 88 92 L 132 98 L 176 74 L 220 82 L 264 56 L 308 62 L 344 36" fill="none" stroke="#00D09C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="264" cy="56" r="4" fill="#FFFFFF" stroke="#00D09C" stroke-width="2"></circle>
+                <rect x="206" y="14" width="106" height="30" rx="6" fill="#232B3A" stroke="#44475B"></rect>
+                <text x="218" y="27" fill="#B9BAC0" font-size="9" font-family="Plus Jakarta Sans">Nov 2026</text>
+                <text x="218" y="38" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Hanken Grotesk">₹39.4L</text>
+                <text x="40" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Jun</text>
+                <text x="84" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Jul</text>
+                <text x="128" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Aug</text>
+                <text x="172" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Sep</text>
+                <text x="216" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Oct</text>
+                <text x="260" y="145" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">Nov</text>
+                <text x="330" y="145" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Plus Jakarta Sans">Dec</text>
               </svg>
             </div>
           </article>
+        </section>
 
-          <!-- Lead Pipeline (5 cols) -->
-          <article class="lg:col-span-5 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lead Pipeline</h2>
-                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">1,284 total leads across 7 stages</p>
-              </div>
-              <a href="../leads-management/LeadsManagement.html" class="font-body text-label-lg text-primary hover:underline" data-design-text-token="label-lg">View Pipeline</a>
+        <!-- Row 3: Monthly Collections Bar Chart + Budget Allocation 2x3 + Recent Transactions -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Monthly Collections (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Monthly Collections</h2>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">This Year</span>
             </div>
+            <svg viewBox="0 0 360 150" class="w-full h-36" role="img" aria-label="Monthly collections bar chart">
+              <text x="4" y="22" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹1Cr</text>
+              <text x="4" y="58" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹60L</text>
+              <text x="4" y="94" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹20L</text>
+              <line x1="34" y1="115" x2="350" y2="115" stroke="#2D3546"></line>
+              <rect x="42" y="62" width="14" height="53" rx="3" fill="#04B488"></rect>
+              <rect x="68" y="48" width="14" height="67" rx="3" fill="#00D09C"></rect>
+              <rect x="94" y="72" width="14" height="43" rx="3" fill="#04B488"></rect>
+              <rect x="120" y="38" width="14" height="77" rx="3" fill="#00D09C"></rect>
+              <rect x="146" y="54" width="14" height="61" rx="3" fill="#04B488"></rect>
+              <rect x="172" y="26" width="14" height="89" rx="3" fill="#00D09C"></rect>
+              <rect x="198" y="44" width="14" height="71" rx="3" fill="#00D09C"></rect>
+              <rect x="224" y="34" width="14" height="81" rx="3" fill="#00D09C"></rect>
+              <rect x="250" y="58" width="14" height="57" rx="3" fill="#04B488"></rect>
+              <rect x="276" y="42" width="14" height="73" rx="3" fill="#00D09C"></rect>
+              <rect x="302" y="50" width="14" height="65" rx="3" fill="#04B488"></rect>
+              <rect x="328" y="66" width="14" height="49" rx="3" fill="#00D09C"></rect>
+              <text x="41" y="132" fill="#B9BAC0" font-size="9">J</text>
+              <text x="67" y="132" fill="#B9BAC0" font-size="9">F</text>
+              <text x="93" y="132" fill="#B9BAC0" font-size="9">M</text>
+              <text x="119" y="132" fill="#B9BAC0" font-size="9">A</text>
+              <text x="145" y="132" fill="#B9BAC0" font-size="9">M</text>
+              <text x="171" y="132" fill="#B9BAC0" font-size="9">J</text>
+              <text x="197" y="132" fill="#B9BAC0" font-size="9">J</text>
+              <text x="223" y="132" fill="#B9BAC0" font-size="9">A</text>
+              <text x="249" y="132" fill="#B9BAC0" font-size="9">S</text>
+              <text x="275" y="132" fill="#B9BAC0" font-size="9">O</text>
+              <text x="301" y="132" fill="#B9BAC0" font-size="9">N</text>
+              <text x="327" y="132" fill="#FFFFFF" font-size="9" font-weight="600">D</text>
+            </svg>
+          </article>
 
-            <div class="flex flex-col gap-md">
-              <!-- Stage 1 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">New</span>
-                  <span class="text-on-surface-muted tabular-nums">342 <span class="text-on-surface-muted">(26.6%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-primary" style="width: 100%"></div>
-                </div>
+          <!-- Budget Allocation 2x3 Mini-Tile Grid (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Budget Allocation</h2>
+              <a href="../projects-management/ProjectsManagement.html" class="font-body text-label-sm text-primary hover:underline">All 18 Sites</a>
+            </div>
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Civil Ops</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹1.2Cr</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-success tabular-nums"><span>48%</span><span class="text-on-surface-muted">12%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success" style="width: 48%"></div></div>
               </div>
-              <!-- Stage 2 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">Contacted</span>
-                  <span class="text-on-surface-muted tabular-nums">268 <span class="text-on-surface-muted">(20.9%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-primary" style="width: 78%"></div>
-                </div>
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Marketing</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹30L</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-on-secondary-container tabular-nums"><span>62%</span><span class="text-on-surface-muted">12%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-secondary" style="width: 62%"></div></div>
               </div>
-              <!-- Stage 3 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">Site Visit</span>
-                  <span class="text-on-surface-muted tabular-nums">194 <span class="text-on-surface-muted">(15.1%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-warning" style="width: 57%"></div>
-                </div>
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Procurement</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹40L</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-success tabular-nums"><span>74%</span><span class="text-on-surface-muted">16%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success" style="width: 74%"></div></div>
               </div>
-              <!-- Stage 4 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">Quotation Sent</span>
-                  <span class="text-on-surface-muted tabular-nums">148 <span class="text-on-surface-muted">(11.5%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-primary" style="width: 43%"></div>
-                </div>
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Tech &amp; ERP</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹25L</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-primary tabular-nums"><span>54%</span><span class="text-on-surface-muted">10%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary" style="width: 54%"></div></div>
               </div>
-              <!-- Stage 5 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">Negotiation</span>
-                  <span class="text-on-surface-muted tabular-nums">96 <span class="text-on-surface-muted">(7.5%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-warning" style="width: 28%"></div>
-                </div>
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Safety</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹15L</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-success tabular-nums"><span>38%</span><span class="text-on-surface-muted">6%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success" style="width: 38%"></div></div>
               </div>
-              <!-- Stage 6 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface">Booked</span>
-                  <span class="text-on-success-container tabular-nums">142 <span class="text-on-surface-muted">(11.1%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-success" style="width: 41%"></div>
-                </div>
+              <div class="p-sm rounded-md bg-surface-elevated border border-outline flex flex-col justify-between gap-xs">
+                <div class="font-body text-label-sm text-on-surface-muted">Admin</div>
+                <div class="font-headline text-title-md text-on-surface tabular-nums">₹20L</div>
+                <div class="flex items-center justify-between font-body text-label-sm text-on-surface-muted tabular-nums"><span>41%</span><span>8%</span></div>
+                <div class="h-1 rounded-full bg-surface overflow-hidden"><div class="h-full bg-secondary" style="width: 41%"></div></div>
               </div>
-              <!-- Stage 7 -->
-              <div class="flex flex-col gap-xs">
-                <div class="flex items-center justify-between font-body text-body-sm">
-                  <span class="text-on-surface-muted">Lost</span>
-                  <span class="text-on-danger-container tabular-nums">94 <span class="text-on-surface-muted">(7.3%)</span></span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-surface-elevated/65 overflow-hidden">
-                  <div class="h-full rounded-full bg-danger" style="width: 27%"></div>
-                </div>
-              </div>
+            </div>
+          </article>
+
+          <!-- Recent Transactions Compact Table (5 cols) -->
+          <article class="lg:col-span-5 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Recent Transactions</h2>
+              <a href="../invoices-payments/InvoicesPayments.html" class="font-body text-label-sm text-primary hover:underline">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline font-body text-label-sm text-on-surface-muted">
+                    <th class="py-xs pr-sm font-semibold">DATE</th>
+                    <th class="py-xs pr-sm font-semibold">DESCRIPTION</th>
+                    <th class="py-xs pr-sm font-semibold text-right">AMOUNT</th>
+                    <th class="py-xs font-semibold text-right">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline font-body text-body-sm">
+                  <tr>
+                    <td class="py-sm pr-sm text-on-surface-muted tabular-nums">11 Dec</td>
+                    <td class="py-sm pr-sm text-on-surface truncate max-w-[120px]">Mehta Plaza Booking</td>
+                    <td class="py-sm pr-sm text-right text-success tabular-nums font-semibold">+₹8.5L</td>
+                    <td class="py-sm text-right"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm pr-sm text-on-surface-muted tabular-nums">10 Dec</td>
+                    <td class="py-sm pr-sm text-on-surface truncate max-w-[120px]">PO-442 Steel Batch</td>
+                    <td class="py-sm pr-sm text-right text-danger tabular-nums font-semibold">-₹1.8L</td>
+                    <td class="py-sm text-right"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm pr-sm text-on-surface-muted tabular-nums">09 Dec</td>
+                    <td class="py-sm pr-sm text-on-surface truncate max-w-[120px]">Aurelia Milestone 3</td>
+                    <td class="py-sm pr-sm text-right text-success tabular-nums font-semibold">+₹12.0L</td>
+                    <td class="py-sm text-right"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm pr-sm text-on-surface-muted tabular-nums">08 Dec</td>
+                    <td class="py-sm pr-sm text-on-surface truncate max-w-[120px]">Cement Vendor Bill</td>
+                    <td class="py-sm pr-sm text-right text-danger tabular-nums font-semibold">-₹3.2L</td>
+                    <td class="py-sm text-right"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container text-label-sm">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </article>
         </section>
 
-        <!-- Project Overview + Payment Overview + Recent Activities -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
-          <!-- Project Overview (5 cols) -->
-          <article class="lg:col-span-5 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Project Overview</h2>
-              <a href="../projects-management/ProjectsManagement.html" class="font-body text-label-lg text-primary hover:underline" data-design-text-token="label-lg">All 18 Sites</a>
-            </div>
-            <div class="flex flex-col gap-md">
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex flex-col gap-sm">
-                <div class="flex items-start justify-between gap-sm">
-                  <div>
-                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Skyline Crest Residences</div>
-                    <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Arvind Developers • PM: Karthik Nair</div>
-                  </div>
-                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">On Track</span>
-                </div>
-                <div class="grid grid-cols-2 gap-md text-body-sm">
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Completion</span><span class="text-on-surface tabular-nums">74%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success" style="width: 74%"></div></div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Budget Used</span><span class="text-on-surface tabular-nums">68%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary" style="width: 68%"></div></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex flex-col gap-sm">
-                <div class="flex items-start justify-between gap-sm">
-                  <div>
-                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Verdant Tech Park</div>
-                    <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Nexa Corp • PM: Priya Deshmukh</div>
-                  </div>
-                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">At Risk</span>
-                </div>
-                <div class="grid grid-cols-2 gap-md text-body-sm">
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Completion</span><span class="text-on-surface tabular-nums">48%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-warning" style="width: 48%"></div></div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Budget Used</span><span class="text-on-surface tabular-nums">59%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-warning" style="width: 59%"></div></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex flex-col gap-sm">
-                <div class="flex items-start justify-between gap-sm">
-                  <div>
-                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aurelia Villas Phase II</div>
-                    <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mehta Holdings • PM: Siddharth Rao</div>
-                  </div>
-                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">Ahead</span>
-                </div>
-                <div class="grid grid-cols-2 gap-md text-body-sm">
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Completion</span><span class="text-on-surface tabular-nums">89%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success" style="width: 89%"></div></div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-on-surface-muted mb-xs"><span>Budget Used</span><span class="text-on-surface tabular-nums">81%</span></div>
-                    <div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary" style="width: 81%"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Payment Overview (3 cols) -->
-          <article class="lg:col-span-3 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col justify-between gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Payment Overview</h2>
-              <a href="../invoices-payments/InvoicesPayments.html" class="font-body text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Ledger</a>
-            </div>
-            <div class="flex flex-col gap-md">
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline">
-                <div class="font-body text-body-sm text-on-surface-muted">Total Collected (FY)</div>
-                <div class="font-headline text-headline-md text-on-success-container tabular-nums mt-xs">₹3.84 Cr</div>
-              </div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline">
-                <div class="font-body text-body-sm text-on-surface-muted">Pending Payments</div>
-                <div class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">₹12.60 L</div>
-              </div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline">
-                <div class="font-body text-body-sm text-on-surface-muted">Overdue Invoices</div>
-                <div class="font-headline text-headline-md text-on-danger-container tabular-nums mt-xs">₹4.20 L</div>
-              </div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline">
-                <div class="font-body text-body-sm text-on-surface-muted">Upcoming (14 days)</div>
-                <div class="font-headline text-headline-md text-on-warning-container tabular-nums mt-xs">₹18.50 L</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Recent Activities (4 cols) -->
-          <article class="lg:col-span-4 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col gap-lg backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Activities</h2>
-              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Live feed</span>
-            </div>
-            <div class="flex flex-col gap-md">
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">person_add</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">New lead received: <span class="font-semibold">Vikramaditya Rao</span> (3BHK Villa)</div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Rohan Kapoor • 10 mins ago</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">payments</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">Payment received: <span class="font-semibold tabular-nums">₹8,50,000</span> via NEFT</div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Ananya Iyer • 28 mins ago</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">location_on</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">Site visit scheduled for <span class="font-semibold">Skyline Crest</span></div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Neha Sharma • 1 hour ago</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">request_quote</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">Quotation QT-884 sent to <span class="font-semibold">Kiran Infra Ltd</span></div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Rohan Kapoor • 2 hours ago</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">check_circle</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">Customer follow-up completed with <span class="font-semibold">S. Kulkarni</span></div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Neha Sharma • 3 hours ago</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-md">
-                <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">engineering</span>
-                </span>
-                <div>
-                  <div class="font-body text-body-sm text-on-surface">Milestone updated: <span class="font-semibold">Tower B Slab 6</span> poured</div>
-                  <div class="font-body text-label-sm text-on-surface-muted mt-xs">Karthik Nair • 5 hours ago</div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <!-- Recent Leads Table -->
-        <section class="bg-surface-card/85 border border-outline-strong/80 rounded-md overflow-hidden backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-          <div class="p-xl border-b border-outline flex items-center justify-between gap-md">
-            <div>
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Leads</h2>
-              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Latest inbound inquiries requiring follow-up or site visit scheduling</p>
-            </div>
-            <a href="../leads-management/LeadsManagement.html" class="px-md py-xs rounded bg-surface-elevated/65 border border-outline font-body text-label-lg text-on-surface hover:border-outline-strong" data-design-text-token="label-lg">View All Leads</a>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-outline bg-surface-elevated/65">
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Lead ID</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Customer Name</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Phone</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Requirement</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Lead Source</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Assigned To</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Status</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted">Next Follow-up</th>
-                  <th scope="col" class="px-lg py-md font-body text-label-sm uppercase text-on-surface-muted text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-outline font-body text-body-sm">
-                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
-                  <td class="px-lg py-md font-mono text-mono-sm text-on-surface-muted">LD-2048</td>
-                  <td class="px-lg py-md text-on-surface font-semibold">Vikramaditya Rao</td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">+91 98201 44120</td>
-                  <td class="px-lg py-md text-on-surface">4BHK Luxury Villa • ₹2.4Cr</td>
-                  <td class="px-lg py-md text-on-surface-muted">Website</td>
-                  <td class="px-lg py-md text-on-surface">Rohan Kapoor</td>
-                  <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container text-label-sm">Site Visit</span></td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">11 Dec 2026</td>
-                  <td class="px-lg py-md text-right"><a href="../leads-management/LeadsManagement.html" class="text-primary hover:underline font-semibold">Open</a></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
-                  <td class="px-lg py-md font-mono text-mono-sm text-on-surface-muted">LD-2047</td>
-                  <td class="px-lg py-md text-on-surface font-semibold">Meera Krishnan</td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">+91 99450 88219</td>
-                  <td class="px-lg py-md text-on-surface">Commercial Turnkey 8,500 sqft</td>
-                  <td class="px-lg py-md text-on-surface-muted">Referral</td>
-                  <td class="px-lg py-md text-on-surface">Neha Sharma</td>
-                  <td class="px-lg py-md"><span class="px-lg py-xs rounded-full bg-primary-container text-on-primary-container text-label-sm">Quotation Sent</span></td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">12 Dec 2026</td>
-                  <td class="px-lg py-md text-right"><a href="../leads-management/LeadsManagement.html" class="text-primary hover:underline font-semibold">Open</a></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
-                  <td class="px-lg py-md font-mono text-mono-sm text-on-surface-muted">LD-2046</td>
-                  <td class="px-lg py-md text-on-surface font-semibold">Apex Logistics Pvt Ltd</td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">+91 98112 73094</td>
-                  <td class="px-lg py-md text-on-surface">Warehouse Shed • 22,000 sqft</td>
-                  <td class="px-lg py-md text-on-surface-muted">Partner</td>
-                  <td class="px-lg py-md text-on-surface">Rohan Kapoor</td>
-                  <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container text-label-sm">Negotiation</span></td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">10 Dec 2026</td>
-                  <td class="px-lg py-md text-right"><a href="../leads-management/LeadsManagement.html" class="text-primary hover:underline font-semibold">Open</a></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
-                  <td class="px-lg py-md font-mono text-mono-sm text-on-surface-muted">LD-2045</td>
-                  <td class="px-lg py-md text-on-surface font-semibold">Dr. Suresh Kulkarni</td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">+91 97654 11902</td>
-                  <td class="px-lg py-md text-on-surface">Custom Duplex Residence</td>
-                  <td class="px-lg py-md text-on-surface-muted">Google Ads</td>
-                  <td class="px-lg py-md text-on-surface">Ananya Iyer</td>
-                  <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Booked</span></td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">15 Dec 2026</td>
-                  <td class="px-lg py-md text-right"><a href="../leads-management/LeadsManagement.html" class="text-primary hover:underline font-semibold">Open</a></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
-                  <td class="px-lg py-md font-mono text-mono-sm text-on-surface-muted">LD-2044</td>
-                  <td class="px-lg py-md text-on-surface font-semibold">Harishankar Enterprises</td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">+91 98451 60233</td>
-                  <td class="px-lg py-md text-on-surface">Retail Showroom Renovation</td>
-                  <td class="px-lg py-md text-on-surface-muted">Walk-in</td>
-                  <td class="px-lg py-md text-on-surface">Neha Sharma</td>
-                  <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container text-label-sm">New</span></td>
-                  <td class="px-lg py-md text-on-surface-muted tabular-nums">10 Dec 2026</td>
-                  <td class="px-lg py-md text-right"><a href="../leads-management/LeadsManagement.html" class="text-primary hover:underline font-semibold">Open</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Super Admin Governance: Department Performance + High-Value Approvals + Audit Log -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
-          <!-- Department Performance (4 cols) -->
-          <article class="lg:col-span-4 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col gap-md backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface">Department Performance</h2>
-              <span class="font-body text-label-sm text-on-surface-muted">Q4 Target</span>
+        <!-- Row 4: Tax & GST Summary + Project Spending Comparison -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Tax & GST Summary (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Tax &amp; GST Summary</h2>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">This Year</span>
             </div>
             <div class="flex flex-col gap-sm font-body text-body-sm">
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between"><span>Sales &amp; CRM</span><span class="font-semibold text-on-success-container tabular-nums">108% of quota</span></div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between"><span>Projects &amp; Site Ops</span><span class="font-semibold text-on-primary-container tabular-nums">15/18 on track</span></div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between"><span>Finance &amp; Collections</span><span class="font-semibold text-on-success-container tabular-nums">95.7% realized</span></div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between"><span>Procurement &amp; Stores</span><span class="font-semibold text-on-warning-container tabular-nums">3 low-stock items</span></div>
-            </div>
-          </article>
-
-          <!-- Pending High-Value Approvals (4 cols) -->
-          <article class="lg:col-span-4 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col gap-md backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface">Pending High-Value Approvals</h2>
-              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">4 awaiting</span>
-            </div>
-            <div class="flex flex-col gap-sm font-body text-body-sm">
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between gap-sm">
-                <div><div class="font-semibold text-on-surface">PO-442 • Steel Batch</div><div class="text-label-sm text-on-surface-muted">₹18.40 L • Requested by S. Kulkarni</div></div>
-                <button type="button" class="px-sm py-xs rounded bg-primary text-on-primary text-label-sm font-semibold">Approve</button>
+              <div class="p-sm rounded bg-surface-elevated border border-outline flex items-center justify-between">
+                <span class="flex items-center gap-sm text-on-surface-muted"><span class="material-symbols-outlined text-on-surface-muted" style="font-size: 16px;" aria-hidden="true">description</span>Total GST Liability</span>
+                <span class="font-headline text-title-md text-on-surface tabular-nums">₹34.25L</span>
               </div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between gap-sm">
-                <div><div class="font-semibold text-on-surface">Refund • INV-8991</div><div class="text-label-sm text-on-surface-muted">₹2.15 L • Write-off / Credit Note</div></div>
-                <button type="button" class="px-sm py-xs rounded bg-primary text-on-primary text-label-sm font-semibold">Approve</button>
+              <div class="p-sm rounded bg-surface-elevated border border-outline flex items-center justify-between">
+                <span class="flex items-center gap-sm text-on-surface-muted"><span class="material-symbols-outlined text-success" style="font-size: 16px;" aria-hidden="true">check_circle</span>GST Paid</span>
+                <span class="font-headline text-title-md text-on-surface tabular-nums">₹27.50L</span>
               </div>
-              <div class="p-md rounded bg-surface-elevated/65 border border-outline flex items-center justify-between gap-sm">
-                <div><div class="font-semibold text-on-surface">Payroll Batch • Dec</div><div class="text-label-sm text-on-surface-muted">₹24.80 L • 64 Employees</div></div>
-                <button type="button" class="px-sm py-xs rounded bg-primary text-on-primary text-label-sm font-semibold">Approve</button>
+              <div class="p-sm rounded bg-surface-elevated border border-outline flex items-center justify-between">
+                <span class="flex items-center gap-sm text-on-surface-muted"><span class="material-symbols-outlined text-warning" style="font-size: 16px;" aria-hidden="true">schedule</span>GST Pending</span>
+                <span class="font-headline text-title-md text-on-surface tabular-nums">₹6.75L</span>
+              </div>
+              <div class="p-sm rounded bg-surface-elevated border border-outline flex items-center justify-between">
+                <span class="flex items-center gap-sm text-on-surface-muted"><span class="material-symbols-outlined text-secondary" style="font-size: 16px;" aria-hidden="true">percent</span>Effective Rate</span>
+                <span class="font-headline text-title-md text-on-surface tabular-nums">18.0%</span>
               </div>
             </div>
           </article>
 
-          <!-- Audit Log & User Activity (4 cols) -->
-          <article class="lg:col-span-4 bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl flex flex-col gap-md backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-            <div class="flex items-center justify-between">
-              <h2 class="font-headline text-headline-md text-on-surface">Audit Log &amp; User Activity</h2>
-              <a href="../roles-permissions/RolesPermissions.html" class="font-body text-label-lg text-primary hover:underline">Manage Roles</a>
+          <!-- Project Spending Comparison (8 cols) -->
+          <article class="lg:col-span-8 bg-surface-card border border-outline rounded-md p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Project Spending Comparison</h2>
+              <span class="px-sm py-xs rounded bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">This Year</span>
             </div>
-            <div class="flex flex-col gap-sm font-body text-body-sm">
-              <div class="p-sm rounded bg-surface-elevated/65 border border-outline"><div class="text-on-surface">Payment Gateway Webhook Verified</div><div class="font-mono text-label-sm text-on-surface-muted mt-xs">Admin 2 (M. Iyer) • 18 mins ago</div></div>
-              <div class="p-sm rounded bg-surface-elevated/65 border border-outline"><div class="text-on-surface">BOQ Revision v4 Approved (Verdant)</div><div class="font-mono text-label-sm text-on-surface-muted mt-xs">Admin 1 (V. Sethi) • 1 hr ago</div></div>
-              <div class="p-sm rounded bg-surface-elevated/65 border border-outline"><div class="text-on-surface">Role Matrix: Site Sup Inventory -&gt; Own</div><div class="font-mono text-label-sm text-on-surface-muted mt-xs">Super Admin • Yesterday</div></div>
-              <div class="p-sm rounded bg-surface-elevated/65 border border-outline flex items-center justify-between"><span class="text-on-surface-muted">Active Sessions Today</span><span class="font-mono text-on-success-container font-semibold">24 / 27 users</span></div>
-            </div>
+            <svg viewBox="0 0 640 170" class="w-full h-44" role="img" aria-label="Project spending comparison bar chart">
+              <text x="8" y="24" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹80L</text>
+              <text x="8" y="56" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹60L</text>
+              <text x="8" y="88" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹40L</text>
+              <text x="8" y="120" fill="#B9BAC0" font-size="10" font-family="Plus Jakarta Sans">₹20L</text>
+              <line x1="48" y1="138" x2="620" y2="138" stroke="#2D3546"></line>
+
+              <text x="92" y="24" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹72L</text>
+              <rect x="74" y="32" width="36" height="106" rx="4" fill="#00D09C"></rect>
+              <text x="92" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Skyline Crest</text>
+
+              <text x="192" y="76" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹32L</text>
+              <rect x="174" y="84" width="36" height="54" rx="4" fill="#04B488"></rect>
+              <text x="192" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Verdant Tech</text>
+
+              <text x="292" y="60" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹41L</text>
+              <rect x="274" y="68" width="36" height="70" rx="4" fill="#00D09C"></rect>
+              <text x="292" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Aurelia Villas</text>
+
+              <text x="392" y="84" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹28L</text>
+              <rect x="374" y="92" width="36" height="46" rx="4" fill="#5367F5"></rect>
+              <text x="392" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Metro Hub</text>
+
+              <text x="492" y="98" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹18L</text>
+              <rect x="474" y="106" width="36" height="32" rx="4" fill="#04B488"></rect>
+              <text x="492" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Palm Grove</text>
+
+              <text x="588" y="104" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">₹15L</text>
+              <rect x="570" y="112" width="36" height="26" rx="4" fill="#04B488"></rect>
+              <text x="588" y="156" fill="#B9BAC0" font-size="11" text-anchor="middle">Crestview</text>
+            </svg>
           </article>
         </section>
         </div>
