@@ -1,48 +1,52 @@
 ---
 name: "BuildCore CRM - Design System"
-description: "Modern light-mode enterprise SaaS design system for BuildCore, an integrated real estate and construction CRM & ERP platform."
+description: "Dark slate-charcoal CRM & ERP design system inspired by the Homies Lab reference and powered by the Integrated CRM & ERP colour palette."
 ---
 
 ## Overview
 
-BuildCore is an integrated CRM and ERP workspace built for real estate developers and construction agencies to manage leads, deals, quotations, active construction sites, procurement, and financial accounting in one unified system. The interface pairs a warm off-white (`#F2F0EF`) canvas and pure white (`#FFFFFF`) content cards with a slate charcoal (`#44475B`) navigation sidebar and primary typography, mint green (`#04B488`) primary CTAs, vibrant mint (`#00D09C`) active/success highlights, and royal blue (`#5367F5`) links and chart accents.
+BuildCore is an integrated CRM and ERP workspace built for real estate developers and construction agencies to manage leads, deals, quotations, active construction sites, procurement, and financial accounting in one unified system. The interface pairs a deep slate-charcoal canvas (`#10141C`), a `#151B26` navigation sidebar featuring a 2x3 bento tile grid with a solid Vibrant Mint (`#00D09C`) active tile, `#1A222E` and `#232B3A` layered cards with subtle `#2D3546` / `#44475B` borders, Pure White (`#FFFFFF`) and Off-white (`#F2F0EF`) typography, Muted Grey (`#B9BAC0`) secondary labels, Mint Green (`#04B488`) primary CTAs, and Royal Blue (`#5367F5`) secondary accents.
 
-- **Style:** Corporate / Modern light enterprise SaaS with Slate Charcoal sidebar and subtle glassmorphism.
+- **Style:** Dark Slate-Charcoal Bento SaaS (with `#F2F0EF` Light Mode toggle support).
 - **Audience:** Real estate sales executives, project managers, site engineers, procurement officers, and finance controllers working on 1440px desktop displays.
 
 ## Colors
 
-The palette uses `#F2F0EF` for the primary application background, `#FFFFFF` for cards, modals, and forms, `#44475B` for sidebar backgrounds, headings, and primary text, `#04B488` for primary buttons and CTAs, `#00D09C` for active states and success indicators, `#5367F5` for links, secondary actions, and charts, `#CDF5E8` and `#E3E5FF` for subtle card/badge containers, and `#B9BAC0` for borders and dividers.
+The palette strictly follows the Integrated CRM & ERP Colour Palette: Mint Green (`#04B488`) for primary CTAs, Vibrant Mint (`#00D09C`) for active navigation tiles and primary data visualizations, Royal Blue (`#5367F5`) for secondary actions and chart series, Slate Charcoal (`#44475B`) for structural borders and deep slate surfaces (`#10141C` canvas, `#151B26` sidebar, `#1A222E` card, `#232B3A` elevated tile), Pure White (`#FFFFFF`) and Off-white (`#F2F0EF`) for primary text, Muted Grey (`#B9BAC0`) for secondary text, and Soft Mint (`#CDF5E8`) / Soft Lavender (`#E3E5FF`) for subtle highlights.
 
 ```yaml
 colors:
-  surface: "#F2F0EF"
-  on-surface: "#44475B"
-  surface-sidebar: "#44475B"
-  on-surface-sidebar: "#FFFFFF"
-  surface-card: "#FFFFFF"
-  on-surface-card: "#44475B"
-  surface-elevated: "#F8F7F6"
-  on-surface-elevated: "#44475B"
-  on-surface-muted: "#5E6278"
-  outline: "#E2E1E4"
-  outline-strong: "#B9BAC0"
+  surface: "#10141C"
+  on-surface: "#FFFFFF"
+  surface-sidebar: "#151B26"
+  on-surface-sidebar: "#F2F0EF"
+  surface-card: "#1A222E"
+  on-surface-card: "#FFFFFF"
+  surface-elevated: "#232B3A"
+  on-surface-elevated: "#F2F0EF"
+  on-surface-muted: "#B9BAC0"
+  outline: "#2D3546"
+  outline-strong: "#44475B"
   primary: "#04B488"
-  on-primary: "#1F2421"
-  primary-container: "#E3E5FF"
-  on-primary-container: "#3242C4"
+  on-primary: "#06241B"
+  primary-container: "#0E3B33"
+  on-primary-container: "#CDF5E8"
+  secondary: "#5367F5"
+  on-secondary: "#FFFFFF"
+  secondary-container: "#242B52"
+  on-secondary-container: "#E3E5FF"
   success: "#00D09C"
-  on-success: "#1F2421"
-  success-container: "#CDF5E8"
-  on-success-container: "#037A5C"
-  warning: "#D97706"
-  on-warning: "#2A2A2A"
-  warning-container: "#FEF3C7"
-  on-warning-container: "#92400E"
-  danger: "#DC2626"
-  on-danger: "#FFFFFF"
-  danger-container: "#FEE2E2"
-  on-danger-container: "#991B1B"
+  on-success: "#06241B"
+  success-container: "#0D352C"
+  on-success-container: "#CDF5E8"
+  warning: "#F4B84A"
+  on-warning: "#241803"
+  warning-container: "#2B2214"
+  on-warning-container: "#F4B84A"
+  danger: "#F16C78"
+  on-danger: "#28090B"
+  danger-container: "#2F151D"
+  on-danger-container: "#F16C78"
 ```
 
 ## Typography
