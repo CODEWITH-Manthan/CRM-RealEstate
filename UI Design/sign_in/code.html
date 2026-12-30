@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — BuildCore CRM &amp; ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#10141C',
+        'on-surface': '#FFFFFF',
+        'surface-sidebar': '#151B26',
+        'on-surface-sidebar': '#F2F0EF',
+        'surface-card': '#1A222E',
+        'on-surface-card': '#FFFFFF',
+        'surface-elevated': '#232B3A',
+        'on-surface-elevated': '#F2F0EF',
+        'on-surface-muted': '#B9BAC0',
+        'outline': '#2D3546',
+        'outline-strong': '#44475B',
+        'primary': '#04B488',
+        'on-primary': '#06241B',
+        'primary-container': '#0E3B33',
+        'on-primary-container': '#CDF5E8',
+        'secondary': '#5367F5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#242B52',
+        'on-secondary-container': '#E3E5FF',
+        'success': '#00D09C',
+        'on-success': '#06241B',
+        'success-container': '#0D352C',
+        'on-success-container': '#CDF5E8',
+        'warning': '#F4B84A',
+        'on-warning': '#241803',
+        'warning-container': '#2B2214',
+        'on-warning-container': '#F4B84A',
+        'danger': '#F16C78',
+        'on-danger': '#28090B',
+        'danger-container': '#2F151D',
+        'on-danger-container': '#F16C78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* BuildCore CRM — Reference Bento Slate + Integrated CRM & ERP Colour Palette */
+body {
+  background-color: #10141C !important;
+  color: #FFFFFF !important;
+  background-image:
+    radial-gradient(ellipse at 16% 6%, rgba(0, 208, 156, 0.08), transparent 44%),
+    radial-gradient(ellipse at 86% 90%, rgba(83, 103, 245, 0.08), transparent 44%) !important;
+}
+
+/* Sidebar (#151B26) with Reference 2x3 Bento Grid + Vibrant Mint (#00D09C) Active Tile */
+aside.bg-surface-sidebar\/80,
+aside.bg-surface-sidebar,
+#app-sidebar {
+  background-color: #151B26 !important;
+  border-color: #2D3546 !important;
+  color: #F2F0EF !important;
+}
+
+aside.bg-surface-sidebar\/80 nav a[aria-current="page"],
+#app-sidebar nav a[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(0, 208, 156, 0.16), rgba(4, 180, 136, 0.05)) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #00D09C !important;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #00D09C, 0 6px 18px -6px rgba(0, 208, 156, 0.35);
+}
+
+aside.bg-surface-sidebar\/80 nav a[aria-current="page"] .material-symbols-outlined,
+#app-sidebar nav a[aria-current="page"] .material-symbols-outlined {
+  color: #00D09C !important;
+}
+
+aside.bg-surface-sidebar\/80 nav a:not([aria-current="page"]):hover,
+#app-sidebar nav a:not([aria-current="page"]):hover {
+  background-color: #232B3A !important;
+  color: #FFFFFF !important;
+  border-color: #44475B !important;
+}
+
+/* Top Header */
+header.bg-surface-sidebar\/80,
+header.bg-surface-sidebar\/75 {
+  background-color: rgba(16, 20, 28, 0.88) !important;
+  border-color: #2D3546 !important;
+}
+
+/* Cards (#1A222E) & Elevated (#232B3A) with subtle #2D3546 / #44475B borders */
+.rounded-md.bg-surface-card\/85,
+.rounded-md.bg-surface-card\/70,
+.rounded-md.bg-surface-card {
+  background-color: #1A222E !important;
+  border-color: #2D3546 !important;
+  box-shadow:
+    0 10px 26px -10px rgba(4, 8, 16, 0.7),
+    inset 0 1px 0 0 rgba(242, 240, 239, 0.04) !important;
+}
+
+.rounded-md.bg-surface-card\/85:hover,
+.rounded-md.bg-surface-card\/70:hover {
+  border-color: #44475B !important;
+}
+
+/* Primary Buttons (#04B488 / #00D09C) & Accessible Link Text */
+.text-primary {
+  color: #00D09C !important;
+}
+
+button.bg-primary,
+a.bg-primary {
+  background-color: #04B488 !important;
+  color: #06241B !important;
+}
+
+button.bg-primary:hover,
+a.bg-primary:hover {
+  background-color: #00D09C !important;
+  color: #06241B !important;
+}
+
+/* Light Mode Toggle Support (Strict Integrated CRM & ERP PDF Palette) */
+html.light body {
+  background-color: #F2F0EF !important;
+  color: #44475B !important;
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(4, 180, 136, 0.07), transparent 46%),
+    radial-gradient(ellipse at 85% 88%, rgba(83, 103, 245, 0.07), transparent 44%) !important;
+}
+html.light header.bg-surface-sidebar\/80,
+html.light header.bg-surface-sidebar\/75 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #B9BAC0 !important;
+}
+html.light aside.bg-surface-sidebar\/80,
+html.light aside.bg-surface-sidebar,
+html.light #app-sidebar {
+  background-color: #44475B !important;
+  border-color: #36394B !important;
+  color: #F2F0EF !important;
+}
+html.light aside#app-sidebar nav a[aria-current="page"] {
+  background: #CDF5E8 !important;
+  color: #036B50 !important;
+  border: 1px solid #04B488 !important;
+  box-shadow: inset 3px 0 0 #04B488 !important;
+}
+html.light .rounded-md.bg-surface-card\/85,
+html.light .rounded-md.bg-surface-card\/70,
+html.light .rounded-md.bg-surface-card {
+  background-color: #FFFFFF !important;
+  border-color: #B9BAC0 !important;
+  box-shadow: 0 8px 24px -6px rgba(68, 71, 91, 0.10) !important;
+}
+html.light .text-on-surface,
+html.light .text-on-surface-card,
+html.light .text-on-surface-elevated { color: #44475B !important; }
+html.light .text-on-surface-muted { color: #676A7E !important; }
+html.light .bg-surface-elevated, html.light .bg-surface-elevated\/65 { background-color: #F2F0EF !important; }
+html.light .border-outline { border-color: #B9BAC0 !important; }
+html.light .bg-primary-container { background-color: #CDF5E8 !important; }
+html.light .text-on-primary-container { color: #036B50 !important; }
+html.light .bg-success-container { background-color: #CDF5E8 !important; }
+html.light .text-on-success-container { color: #036B50 !important; }
+html.light .bg-secondary-container { background-color: #E3E5FF !important; }
+html.light .text-on-secondary-container { color: #3647C9 !important; }
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased" style="background-image: radial-gradient(at 16% 12%, rgba(108, 140, 255, 0.14), transparent 48%), radial-gradient(at 86% 88%, rgba(39, 201, 151, 0.09), transparent 44%);">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Auth Top Bar -->
+    <header class="h-16 px-lg md:px-2xl border-b border-outline bg-surface-sidebar/75 backdrop-blur-xl flex items-center justify-between gap-md shrink-0">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-on-surface block leading-none" data-design-text-token="title-md">BuildCore</span>
+          <span class="font-body text-label-sm text-on-surface-muted block mt-xs" data-design-text-token="label-sm">Real Estate CRM &amp; ERP</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-sm md:gap-md">
+        <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-elevated border border-outline font-body text-label-sm text-on-surface-muted">
+          <span class="material-symbols-outlined text-success" style="font-size: 14px;" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-sm">Admin-Provisioned Access</span>
+        </span>
+        <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Mode" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card text-on-surface-muted border border-outline transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span id="theme-icon" class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Auth Layout -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-lg md:px-2xl py-xl md:py-2xl flex items-center justify-center">
+      <!-- Sign In Form & States -->
+      <section class="w-full max-w-xl flex flex-col gap-md" aria-label="Account Sign In">
+        
+
+        <!-- Main Sign In Card -->
+        <div class="bg-surface-card/85 border border-outline-strong/80 rounded-md p-xl md:p-2xl backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.09)]">
+          <!-- STATE 1: Sign In Form -->
+          <div id="signin-form-view" class="flex flex-col gap-xl">
+            <header class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sign in to your account</h2>
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-sm" data-design-text-token="label-sm">Internal Access</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Enter the username and password provided by your Super Admin.</p>
+            </header>
+
+            <!-- Admin-Provisioned Notice -->
+            <div class="rounded bg-surface-elevated/80 border border-outline px-md py-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-surface-muted shrink-0" style="font-size: 18px;" aria-hidden="true">lock</span>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                Public sign-up is disabled. Accounts, roles, and credentials are created and issued directly by your Super Admin.
+              </p>
+            </div>
+
+            <!-- Error / Inactive Account Alert Banner -->
+            <div id="signin-error-banner" class="hidden rounded bg-danger-container border border-danger px-md py-sm flex items-center gap-sm" role="alert">
+              <span class="material-symbols-outlined text-on-danger-container shrink-0" style="font-size: 18px;" aria-hidden="true">error</span>
+              <div id="signin-error-text" class="font-body text-body-sm text-on-danger-container" data-design-text-token="body-sm">
+                Invalid username or password. Please verify the credentials issued by your Super Admin.
+              </div>
+            </div>
+
+            <div id="signin-inactive-banner" class="hidden rounded bg-warning-container border border-warning px-md py-sm flex items-center gap-sm" role="alert">
+              <span class="material-symbols-outlined text-on-warning-container shrink-0" style="font-size: 18px;" aria-hidden="true">person_off</span>
+              <div class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                This account is currently deactivated. Contact your Super Admin or Admin to reactivate your workspace access.
+              </div>
+            </div>
+
+            <form id="signin-form" novalidate class="flex flex-col gap-lg">
+              <!-- Username or Work Email -->
+              <label class="flex flex-col gap-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Username or Work Email <span class="text-danger">*</span></span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-on-surface-muted absolute left-md pointer-events-none" style="font-size: 18px;" aria-hidden="true">person</span>
+                  <input id="f-username" type="text" placeholder="e.g. arjun.mehta or name@buildcore.in" autocomplete="username" class="w-full rounded bg-surface-elevated border border-outline pl-10 pr-md py-sm font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <span id="err-username" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Enter the username or email assigned to your account.</span>
+              </label>
+
+              <!-- Password -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <label for="f-password" class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Password <span class="text-danger">*</span></label>
+                  
+                </div>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-on-surface-muted absolute left-md pointer-events-none" style="font-size: 18px;" aria-hidden="true">key</span>
+                  <input id="f-password" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded bg-surface-elevated border border-outline pl-10 pr-3xl py-sm font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <button type="button" id="toggle-pw" aria-label="Show password" class="absolute right-sm w-8 h-8 rounded text-on-surface-muted hover:text-on-surface flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span id="toggle-pw-icon" class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="err-password" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Password is required.</span>
+              </div>
+
+              <!-- Remember Device -->
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input id="f-remember" type="checkbox" checked class="rounded bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Keep me signed in on this trusted device for 12 hours</span>
+              </label>
+
+              <!-- Primary CTA -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Sign In</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">login</span>
+              </button>
+            </form>
+
+            <!-- Quick Role Credential Fillers (for prototype testing) -->
+            
+
+            <!-- Support Footer -->
+            <p class="text-center font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Need workspace access? Contact your <span class="text-on-surface font-semibold">Super Admin</span> to provision an account.
+            </p>
+          </div>
+
+          <!-- STATE 2: Forgot Password / Admin Reset Request -->
+          <div id="forgot-view" class="hidden flex flex-col gap-xl">
+            <header class="flex flex-col gap-xs">
+              <button type="button" id="back-to-signin" class="self-start inline-flex items-center gap-xs font-body text-label-lg text-on-surface-muted hover:text-on-surface mb-xs">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_back</span>
+                <span>Back to Sign In</span>
+              </button>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Request password reset</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Enter your assigned username or work email. A reset notification will be sent to your Super Admin and your registered inbox.
+              </p>
+            </header>
+
+            <form id="forgot-form" class="flex flex-col gap-lg">
+              <label class="flex flex-col gap-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Username or Work Email <span class="text-danger">*</span></span>
+                <input id="f-forgot-user" type="text" placeholder="e.g. neha.sharma@buildcore.in" required class="w-full rounded bg-surface-elevated border border-outline px-md py-sm font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-on-primary-container">
+                <span data-design-text-token="label-lg">Notify Super Admin &amp; Send Link</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">send</span>
+              </button>
+            </form>
+
+            <div id="forgot-sent-banner" class="hidden rounded bg-success-container border border-success px-md py-md flex items-center gap-sm">
+              <span class="material-symbols-outlined text-on-success-container shrink-0" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">
+                Reset request logged for your Super Admin. You can also ask your administrator to issue a temporary password from Roles &amp; Permissions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function safeGetStorage(k) {
+      try { return localStorage.getItem(k); } catch (e) { return null; }
+    }
+    function safeSetStorage(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('theme-light', mode === 'light');
+      themeIcon.textContent = mode === 'light' ? 'dark_mode' : 'light_mode';
+    }
+    applyTheme(safeGetStorage('buildcore-theme') === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('theme-light') ? 'dark' : 'light';
+      safeSetStorage('buildcore-theme', next);
+      applyTheme(next);
+    });
+
+    // Provisioned Users Directory (matches RolesPermissions.html)
+    const ACCOUNTS = [
+      { user: 'arjun.mehta', email: 'arjun.mehta@buildcore.in', pass: 'SuperAdmin@2026', roleId: 'super_admin', active: true },
+      { user: 'vikram.sethi', email: 'vikram.sethi@buildcore.in', pass: 'OpsAdmin@2026', roleId: 'admin_ops', active: true },
+      { user: 'neha.sharma', email: 'neha.sharma@buildcore.in', pass: 'Sales@2026', roleId: 'sales_exec', active: true },
+      { user: 'manoj.tiwari', email: 'manoj.tiwari@buildcore.in', pass: 'Store@2026', roleId: 'storekeeper', active: false }
+    ];
+
+    const fUsername = document.getElementById('f-username');
+    const fPassword = document.getElementById('f-password');
+    const errUsername = document.getElementById('err-username');
+    const errPassword = document.getElementById('err-password');
+    const errBanner = document.getElementById('signin-error-banner');
+    const inactiveBanner = document.getElementById('signin-inactive-banner');
+    const signinView = document.getElementById('signin-form-view');
+    const forgotView = document.getElementById('forgot-view');
+
+    function clearErrors() {
+      errBanner.classList.add('hidden');
+      inactiveBanner.classList.add('hidden');
+      errUsername.classList.add('hidden');
+      errPassword.classList.add('hidden');
+      fUsername.classList.remove('border-danger');
+      fPassword.classList.remove('border-danger');
+    }
+
+    // Password Reveal
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      const hidden = fPassword.type === 'password';
+      fPassword.type = hidden ? 'text' : 'password';
+      document.getElementById('toggle-pw-icon').textContent = hidden ? 'visibility_off' : 'visibility';
+    });
+
+    // Quick Demo Credentials
+    document.querySelectorAll('.demo-cred').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearErrors();
+        fUsername.value = btn.dataset.demoUser;
+        fPassword.value = btn.dataset.demoPass;
+      });
+    });
+
+    // Sign In Submit
+    document.getElementById('signin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      const u = fUsername.value.trim().toLowerCase();
+      const p = fPassword.value;
+      let ok = true;
+      if (!u) {
+        errUsername.classList.remove('hidden');
+        fUsername.classList.add('border-danger');
+        ok = false;
+      }
+      if (!p) {
+        errPassword.classList.remove('hidden');
+        fPassword.classList.add('border-danger');
+        ok = false;
+      }
+      if (!ok) return;
+
+      const match = ACCOUNTS.find(a => (a.user === u || a.email === u) && a.pass === p);
+      if (!match) {
+        errBanner.classList.remove('hidden');
+        return;
+      }
+      if (!match.active) {
+        inactiveBanner.classList.remove('hidden');
+        return;
+      }
+
+      safeSetStorage('buildcore-role', match.roleId);
+      const okBanner = document.getElementById('signin-error-banner');
+      okBanner.className = 'rounded bg-success-container border border-success px-md py-sm flex items-center justify-between gap-sm';
+      okBanner.innerHTML = '<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-on-success-container shrink-0" style="font-size: 18px;" aria-hidden="true">check_circle</span><span class="font-body text-body-sm text-on-success-container">Signed in successfully.</span></div><a href="../dashboard/Dashboard.html" class="px-sm py-xs rounded bg-primary text-on-primary font-body text-label-sm">Open Dashboard</a>';
+    });
+
+    // Forgot Password Flow
+    function showView(view) {
+      signinView.classList.toggle('hidden', view !== 'signin');
+      forgotView.classList.toggle('hidden', view !== 'forgot');
+    }
+    document.getElementById('open-forgot').addEventListener('click', () => {
+      setActivePill('forgot');
+      showView('forgot');
+    });
+    document.getElementById('back-to-signin').addEventListener('click', () => {
+      setActivePill('default');
+      showView('signin');
+    });
+    document.getElementById('forgot-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('forgot-sent-banner').classList.remove('hidden');
+    });
+
+    // Prototype State Switcher
+    function setActivePill(key) {
+      document.querySelectorAll('.state-pill').forEach(btn => {
+        const active = btn.dataset.stateBtn === key;
+        btn.className = active
+          ? 'state-pill px-sm py-xs rounded font-body text-label-sm bg-primary text-on-primary transition-colors duration-state-change'
+          : 'state-pill px-sm py-xs rounded font-body text-label-sm bg-surface-elevated text-on-surface-muted border border-outline hover:text-on-surface transition-colors duration-state-change';
+      });
+    }
+
+    document.querySelectorAll('.state-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.stateBtn;
+        setActivePill(key);
+        clearErrors();
+        document.getElementById('forgot-sent-banner').classList.add('hidden');
+        if (key === 'default') {
+          showView('signin');
+          fUsername.value = '';
+          fPassword.value = '';
+        } else if (key === 'invalid') {
+          showView('signin');
+          fUsername.value = 'rohan.kapoor';
+          fPassword.value = 'WrongPass123';
+          errBanner.classList.remove('hidden');
+        } else if (key === 'inactive') {
+          showView('signin');
+          fUsername.value = 'manoj.tiwari';
+          fPassword.value = 'Store@2026';
+          inactiveBanner.classList.remove('hidden');
+        } else if (key === 'forgot') {
+          showView('forgot');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
